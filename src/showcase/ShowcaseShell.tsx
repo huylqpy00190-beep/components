@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import {
   Layers,
   Menu,
@@ -19,11 +19,30 @@ import {
   type ComponentGroupKey,
   type PriorityTier,
 } from '@/registry/componentRegistry';
-import { DesignSystemView } from '@/showcase/DesignSystemView';
-import { ButtonShowcase } from '@/showcase/ButtonShowcase';
-import { CardShowcase } from '@/showcase/CardShowcase';
-import { NavigationShowcase } from '@/showcase/NavigationShowcase';
-import { FormShowcase } from '@/showcase/FormShowcase';
+const DesignSystemView = lazy(() =>
+  import('@/showcase/DesignSystemView').then((m) => ({ default: m.DesignSystemView })),
+);
+const ButtonShowcase = lazy(() =>
+  import('@/showcase/ButtonShowcase').then((m) => ({ default: m.ButtonShowcase })),
+);
+const CardShowcase = lazy(() =>
+  import('@/showcase/CardShowcase').then((m) => ({ default: m.CardShowcase })),
+);
+const NavigationShowcase = lazy(() =>
+  import('@/showcase/NavigationShowcase').then((m) => ({ default: m.NavigationShowcase })),
+);
+const FormShowcase = lazy(() =>
+  import('@/showcase/FormShowcase').then((m) => ({ default: m.FormShowcase })),
+);
+const DataDisplayShowcase = lazy(() =>
+  import('@/showcase/DataDisplayShowcase').then((m) => ({ default: m.DataDisplayShowcase })),
+);
+const FeedbackShowcase = lazy(() =>
+  import('@/showcase/FeedbackShowcase').then((m) => ({ default: m.FeedbackShowcase })),
+);
+const VisualShowcase = lazy(() =>
+  import('@/showcase/VisualShowcase').then((m) => ({ default: m.VisualShowcase })),
+);
 import { cn } from '@/lib/cn';
 import { useEscapeKey, useScrollLock } from '@/hooks/useOverlayTriggers';
 
@@ -45,7 +64,7 @@ const PRIORITY_BADGE_STYLES: Record<PriorityTier, string> = {
 
 export function ShowcaseShell() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<ActiveSection>('D');
+  const [activeSection, setActiveSection] = useState<ActiveSection>('G');
   const [viewport, setViewport] = useState<ViewportPreset>('desktop');
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -321,7 +340,11 @@ export function ShowcaseShell() {
             )}
           >
             {activeSection === 'design-system' && !searchQuery.trim() ? (
-              <DesignSystemView />
+              <Suspense
+                fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
+              >
+                <DesignSystemView />
+              </Suspense>
             ) : (
               <div className="space-y-6">
                 <div className="border-b border-edge-subtle pb-4">
@@ -337,10 +360,19 @@ export function ShowcaseShell() {
                   </p>
                 </div>
 
-                {activeSection === 'A' && !searchQuery.trim() && <ButtonShowcase />}
-                {activeSection === 'B' && !searchQuery.trim() && <CardShowcase />}
-                {activeSection === 'C' && !searchQuery.trim() && <NavigationShowcase />}
-                {activeSection === 'D' && !searchQuery.trim() && <FormShowcase />}
+                {!searchQuery.trim() && (
+                  <Suspense
+                    fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
+                  >
+                    {activeSection === 'A' && <ButtonShowcase />}
+                    {activeSection === 'B' && <CardShowcase />}
+                    {activeSection === 'C' && <NavigationShowcase />}
+                    {activeSection === 'D' && <FormShowcase />}
+                    {activeSection === 'E' && <DataDisplayShowcase />}
+                    {activeSection === 'F' && <FeedbackShowcase />}
+                    {activeSection === 'G' && <VisualShowcase />}
+                  </Suspense>
+                )}
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {filteredComponents.map((comp) => (

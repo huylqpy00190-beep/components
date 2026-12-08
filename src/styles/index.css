@@ -142,9 +142,134 @@
   .prism-shimmer,
   .prism-beam-spin,
   .prism-shine-sweep,
-  .prism-ripple-ring {
+  .prism-ripple-ring,
+  .prism-aurora-orb,
+  .prism-marquee-track,
+  .prism-cursor-blink,
+  .prism-glitch-layer::before,
+  .prism-glitch-layer::after {
     animation: none !important;
   }
+}
+
+/* --- GROUP G: VISUAL & GPU ANIMATION PRIMITIVES --- */
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .prism-glass,
+  .prism-glass-fallback {
+    background: var(--ds-surface-1) !important;
+  }
+}
+
+@keyframes prism-aurora-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+}
+
+.prism-aurora-orb {
+  animation: prism-aurora-float 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes prism-marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes prism-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes prism-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.prism-cursor-blink {
+  animation: prism-blink 1s step-end infinite;
+}
+
+/* Controlled Readability-First Glitch Effect (76% calm resting window, 24% crisp micro-slice) */
+@keyframes prism-glitch-cyan {
+  0%,
+  76%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 0, 0);
+  }
+  78% {
+    clip-path: inset(14% 0 62% 0);
+    transform: translate3d(calc(var(--glitch-shift, 2px) * -1), 0, 0);
+  }
+  84% {
+    clip-path: inset(58% 0 18% 0);
+    transform: translate3d(var(--glitch-shift, 2px), 0, 0);
+  }
+  90% {
+    clip-path: inset(32% 0 44% 0);
+    transform: translate3d(calc(var(--glitch-shift, 2px) * -0.7), 0, 0);
+  }
+}
+
+@keyframes prism-glitch-magenta {
+  0%,
+  76%,
+  100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+  80% {
+    clip-path: inset(65% 0 10% 0);
+    transform: translate3d(var(--glitch-shift, 2px), 0, 0);
+  }
+  86% {
+    clip-path: inset(20% 0 55% 0);
+    transform: translate3d(calc(var(--glitch-shift, 2px) * -1), 0, 0);
+  }
+  92% {
+    clip-path: inset(45% 0 30% 0);
+    transform: translate3d(calc(var(--glitch-shift, 2px) * 0.7), 0, 0);
+  }
+}
+
+.prism-glitch-layer::before,
+.prism-glitch-layer::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+.prism-glitch-active::before,
+.prism-glitch-hover:hover::before {
+  color: #06b6d4;
+  animation: prism-glitch-cyan var(--glitch-duration, 2.8s) infinite linear;
+}
+
+.prism-glitch-active::after,
+.prism-glitch-hover:hover::after {
+  color: #ec4899;
+  animation: prism-glitch-magenta var(--glitch-duration, 2.8s) infinite linear;
 }
 
 /* --- GROUP A: BUTTON GPU MICRO-INTERACTIONS & TOUCH ERGONOMICS --- */
