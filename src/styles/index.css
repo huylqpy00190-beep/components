@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --color-canvas: var(--ds-bg-canvas);
+  --color-subtle: var(--ds-bg-subtle);
+  --color-muted: var(--ds-bg-muted);
+  --color-surface-1: var(--ds-surface-1);
+  --color-surface-2: var(--ds-surface-2);
+  --color-surface-3: var(--ds-surface-3);
+
+  --color-brand: var(--ds-primary);
+  --color-brand-hover: var(--ds-primary-hover);
+  --color-brand-active: var(--ds-primary-active);
+  --color-brand-soft: var(--ds-primary-soft);
+  --color-brand-border: var(--ds-primary-border);
+  --color-on-brand: var(--ds-on-primary);
+
+  --color-secondary: var(--ds-secondary);
+  --color-secondary-hover: var(--ds-secondary-hover);
+  --color-secondary-soft: var(--ds-secondary-soft);
+  --color-on-secondary: var(--ds-on-secondary);
+
+  --color-accent: var(--ds-accent);
+  --color-accent-soft: var(--ds-accent-soft);
+  --color-accent-violet: var(--ds-accent-violet);
+  --color-accent-violet-soft: var(--ds-accent-violet-soft);
+
+  --color-fg-primary: var(--ds-text-primary);
+  --color-fg-secondary: var(--ds-text-secondary);
+  --color-fg-tertiary: var(--ds-text-tertiary);
+  --color-fg-disabled: var(--ds-text-disabled);
+
+  --color-edge-subtle: var(--ds-border-subtle);
+  --color-edge-default: var(--ds-border-default);
+  --color-edge-strong: var(--ds-border-strong);
+  --color-edge-focus: var(--ds-border-focus);
+
+  --color-success: var(--ds-success);
+  --color-success-soft: var(--ds-success-soft);
+  --color-success-border: var(--ds-success-border);
+  --color-success-fg: var(--ds-success-text);
+
+  --color-warning: var(--ds-warning);
+  --color-warning-soft: var(--ds-warning-soft);
+  --color-warning-border: var(--ds-warning-border);
+  --color-warning-fg: var(--ds-warning-text);
+
+  --color-danger: var(--ds-error);
+  --color-danger-soft: var(--ds-error-soft);
+  --color-danger-border: var(--ds-error-border);
+  --color-danger-fg: var(--ds-error-text);
+
+  --color-info: var(--ds-info);
+  --color-info-soft: var(--ds-info-soft);
+  --color-info-border: var(--ds-info-border);
+  --color-info-fg: var(--ds-info-text);
+
+  --shadow-tactile: var(--ds-shadow-xs);
+  --shadow-raised: var(--ds-shadow-sm);
+  --shadow-floating: var(--ds-shadow-md);
+  --shadow-overlay: var(--ds-shadow-lg);
+  --shadow-modal: var(--ds-shadow-xl);
+  --shadow-glow: var(--ds-shadow-glow);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--ds-border-subtle);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--ds-bg-canvas);
+    color: var(--ds-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--ds-bg-canvas);
+    color: var(--ds-text-primary);
+    transition: background-color var(--ds-duration-normal) var(--ds-ease-standard),
+      color var(--ds-duration-normal) var(--ds-ease-standard);
+  }
+}
+
+/* --- PRISM CRAFT ARCHETYPE SURFACES & UTILITIES --- */
+.prism-focus-ring {
+  outline: none;
+}
+
+.prism-focus-ring:focus-visible {
+  outline: 2px solid var(--ds-border-focus);
+  outline-offset: 2px;
+}
+
+.prism-glass {
+  background: var(--ds-surface-glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--ds-border-glass);
+}
+
+.prism-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@keyframes prism-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.prism-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--ds-bg-subtle) 25%,
+    var(--ds-bg-muted) 50%,
+    var(--ds-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: prism-shimmer 1.8s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .prism-shimmer,
+  .prism-beam-spin,
+  .prism-shine-sweep,
+  .prism-ripple-ring {
+    animation: none !important;
+  }
+}
+
+/* --- GROUP A: BUTTON GPU MICRO-INTERACTIONS & TOUCH ERGONOMICS --- */
+@media (pointer: coarse) {
+  .prism-touch-target {
+    position: relative;
+  }
+  .prism-touch-target::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes prism-beam-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.prism-beam-spin {
+  animation: prism-beam-rotate 3.2s linear infinite;
+}
+
+@keyframes prism-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+.prism-ripple-ring {
+  animation: prism-ripple-expand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

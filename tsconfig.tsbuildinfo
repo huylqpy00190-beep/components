@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/context/themecontext.tsx","./src/hooks/useoverlaytriggers.ts","./src/hooks/usereducedmotion.ts","./src/lib/cn.ts","./src/registry/componentregistry.ts","./src/showcase/designsystemview.tsx","./src/showcase/showcaseshell.tsx"],"version":"5.7.3"}
