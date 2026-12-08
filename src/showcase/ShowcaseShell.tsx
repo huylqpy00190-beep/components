@@ -43,6 +43,9 @@ const FeedbackShowcase = lazy(() =>
 const VisualShowcase = lazy(() =>
   import('@/showcase/VisualShowcase').then((m) => ({ default: m.VisualShowcase })),
 );
+const DashboardShowcase = lazy(() =>
+  import('@/showcase/DashboardShowcase').then((m) => ({ default: m.DashboardShowcase })),
+);
 import { cn } from '@/lib/cn';
 import { useEscapeKey, useScrollLock } from '@/hooks/useOverlayTriggers';
 
@@ -64,7 +67,7 @@ const PRIORITY_BADGE_STYLES: Record<PriorityTier, string> = {
 
 export function ShowcaseShell() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<ActiveSection>('G');
+  const [activeSection, setActiveSection] = useState<ActiveSection>('H');
   const [viewport, setViewport] = useState<ViewportPreset>('desktop');
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -371,6 +374,7 @@ export function ShowcaseShell() {
                     {activeSection === 'E' && <DataDisplayShowcase />}
                     {activeSection === 'F' && <FeedbackShowcase />}
                     {activeSection === 'G' && <VisualShowcase />}
+                    {activeSection === 'H' && <DashboardShowcase />}
                   </Suspense>
                 )}
 
