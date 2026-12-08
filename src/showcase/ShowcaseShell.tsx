@@ -23,6 +23,7 @@ import { DesignSystemView } from '@/showcase/DesignSystemView';
 import { ButtonShowcase } from '@/showcase/ButtonShowcase';
 import { CardShowcase } from '@/showcase/CardShowcase';
 import { NavigationShowcase } from '@/showcase/NavigationShowcase';
+import { FormShowcase } from '@/showcase/FormShowcase';
 import { cn } from '@/lib/cn';
 import { useEscapeKey, useScrollLock } from '@/hooks/useOverlayTriggers';
 
@@ -44,7 +45,7 @@ const PRIORITY_BADGE_STYLES: Record<PriorityTier, string> = {
 
 export function ShowcaseShell() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<ActiveSection>('C');
+  const [activeSection, setActiveSection] = useState<ActiveSection>('D');
   const [viewport, setViewport] = useState<ViewportPreset>('desktop');
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -339,6 +340,7 @@ export function ShowcaseShell() {
                 {activeSection === 'A' && !searchQuery.trim() && <ButtonShowcase />}
                 {activeSection === 'B' && !searchQuery.trim() && <CardShowcase />}
                 {activeSection === 'C' && !searchQuery.trim() && <NavigationShowcase />}
+                {activeSection === 'D' && !searchQuery.trim() && <FormShowcase />}
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {filteredComponents.map((comp) => (
