@@ -1,12 +1,12 @@
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ToastProvider } from '@/components/feedback/ToastNotification';
-import { ShowcaseShell } from '@/showcase/ShowcaseShell';
+import { ComponentShowcasePage } from '@/pages/ComponentShowcasePage';
 
 export function App() {
   return (
     <ThemeProvider>
       <ToastProvider>
-        <ShowcaseShell />
+        <ComponentShowcasePage />
       </ToastProvider>
     </ThemeProvider>
   );

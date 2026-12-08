@@ -1,5 +1,10 @@
 import { Suspense, lazy, useMemo, useState } from 'react';
 import {
+  ArrowRight,
+  Check,
+  Code2,
+  Compass,
+  Copy,
   Layers,
   Menu,
   Monitor,
@@ -19,6 +24,9 @@ import {
   type ComponentGroupKey,
   type PriorityTier,
 } from '@/registry/componentRegistry';
+const LibraryOverviewView = lazy(() =>
+  import('@/showcase/LibraryOverviewView').then((m) => ({ default: m.LibraryOverviewView })),
+);
 const DesignSystemView = lazy(() =>
   import('@/showcase/DesignSystemView').then((m) => ({ default: m.DesignSystemView })),
 );
@@ -48,8 +56,9 @@ const DashboardShowcase = lazy(() =>
 );
 import { cn } from '@/lib/cn';
 import { useEscapeKey, useScrollLock } from '@/hooks/useOverlayTriggers';
+import { getComponentUsageExample } from '@/showcase/usageExamples';
 
-type ActiveSection = 'design-system' | ComponentGroupKey;
+type ActiveSection = 'overview' | 'design-system' | ComponentGroupKey;
 type ViewportPreset = 'desktop' | 'tablet' | 'mobile';
 
 const VIEWPORT_CONFIG: Record<ViewportPreset, { label: string; maxWidthClass: string; badge: string }> = {
@@ -67,10 +76,12 @@ const PRIORITY_BADGE_STYLES: Record<PriorityTier, string> = {
 
 export function ShowcaseShell() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<ActiveSection>('H');
+  const [activeSection, setActiveSection] = useState<ActiveSection>('overview');
   const [viewport, setViewport] = useState<ViewportPreset>('desktop');
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedCodeIds, setExpandedCodeIds] = useState<Record<string, boolean>>({});
+  const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
 
   useEscapeKey(() => setMobileMenuOpen(false), mobileMenuOpen);
   useScrollLock(mobileMenuOpen);
@@ -83,15 +94,19 @@ export function ShowcaseShell() {
   const filteredComponents = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return COMPONENT_REGISTRY.filter((item) => {
-      const matchesGroup = activeSection === 'design-system' ? true : item.group === activeSection;
-      if (!matchesGroup) return false;
-      if (!query) return true;
-      return (
-        item.name.toLowerCase().includes(query) ||
-        item.codeName.toLowerCase().includes(query) ||
-        item.archetype.toLowerCase().includes(query) ||
-        item.id.toLowerCase().includes(query)
-      );
+      // Khi có từ khóa tìm kiếm, tìm trên toàn bộ 81 Components thuộc cả 8 nhóm
+      if (query) {
+        return (
+          item.name.toLowerCase().includes(query) ||
+          item.codeName.toLowerCase().includes(query) ||
+          item.archetype.toLowerCase().includes(query) ||
+          item.summary.toLowerCase().includes(query) ||
+          item.id.toLowerCase().includes(query)
+        );
+      }
+      return activeSection === 'design-system' || activeSection === 'overview'
+        ? true
+        : item.group === activeSection;
     });
   }, [activeSection, searchQuery]);
 
@@ -111,24 +126,45 @@ export function ShowcaseShell() {
         <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-fg-tertiary">
           Nền tảng hệ thống
         </p>
-        <button
-          type="button"
-          onClick={() => selectSection('design-system')}
-          className={cn(
-            'prism-focus-ring mt-1.5 flex w-full items-center justify-between rounded-[var(--ds-radius-md)] px-3 py-2.5 text-left text-sm font-medium transition-colors',
-            activeSection === 'design-system'
-              ? 'bg-brand-soft text-brand font-semibold'
-              : 'text-fg-secondary hover:bg-surface-3 hover:text-fg-primary',
-          )}
-        >
-          <span className="flex items-center gap-2.5">
-            <Layers className="h-4 w-4 shrink-0" />
-            <span>Design System</span>
-          </span>
-          <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success-fg">
-            Active
-          </span>
-        </button>
+        <div className="mt-1.5 space-y-1">
+          <button
+            type="button"
+            onClick={() => selectSection('overview')}
+            className={cn(
+              'prism-focus-ring flex w-full items-center justify-between rounded-[var(--ds-radius-md)] px-3 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer',
+              activeSection === 'overview'
+                ? 'bg-brand-soft text-brand font-semibold'
+                : 'text-fg-secondary hover:bg-surface-3 hover:text-fg-primary',
+            )}
+          >
+            <span className="flex items-center gap-2.5">
+              <Compass className="h-4 w-4 shrink-0" />
+              <span>Tổng quan Thư viện</span>
+            </span>
+            <span className="prism-nums rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand">
+              81/81
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => selectSection('design-system')}
+            className={cn(
+              'prism-focus-ring flex w-full items-center justify-between rounded-[var(--ds-radius-md)] px-3 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer',
+              activeSection === 'design-system'
+                ? 'bg-brand-soft text-brand font-semibold'
+                : 'text-fg-secondary hover:bg-surface-3 hover:text-fg-primary',
+            )}
+          >
+            <span className="flex items-center gap-2.5">
+              <Layers className="h-4 w-4 shrink-0" />
+              <span>Design System</span>
+            </span>
+            <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success-fg">
+              Tokens
+            </span>
+          </button>
+        </div>
       </div>
 
       <div>
@@ -342,7 +378,13 @@ export function ShowcaseShell() {
                 'rounded-[var(--ds-radius-2xl)] border-2 border-dashed border-edge-default bg-canvas p-4 sm:p-6 shadow-floating',
             )}
           >
-            {activeSection === 'design-system' && !searchQuery.trim() ? (
+            {activeSection === 'overview' && !searchQuery.trim() ? (
+              <Suspense
+                fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
+              >
+                <LibraryOverviewView onNavigateSection={selectSection} />
+              </Suspense>
+            ) : activeSection === 'design-system' && !searchQuery.trim() ? (
               <Suspense
                 fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
               >
@@ -422,9 +464,94 @@ export function ShowcaseShell() {
                         <p className="text-sm text-fg-secondary leading-relaxed">{comp.summary}</p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-edge-subtle pt-3 text-xs text-fg-tertiary">
-                        <span>Phong cách: <strong className="font-medium text-fg-secondary">{comp.archetype}</strong></span>
-                        <span className="font-mono">Nhóm {comp.group}</span>
+                      <div className="mt-4 space-y-3 border-t border-edge-subtle pt-3 text-xs text-fg-tertiary">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span>
+                            Phong cách:{' '}
+                            <strong className="font-medium text-fg-secondary">
+                              {comp.archetype}
+                            </strong>
+                          </span>
+
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              aria-expanded={Boolean(expandedCodeIds[comp.id])}
+                              onClick={() =>
+                                setExpandedCodeIds((prev) => ({
+                                  ...prev,
+                                  [comp.id]: !prev[comp.id],
+                                }))
+                              }
+                              className="prism-focus-ring inline-flex items-center gap-1 rounded-[6px] border border-edge-subtle bg-subtle px-2 py-1 font-semibold text-fg-secondary transition-colors hover:border-brand hover:text-brand cursor-pointer"
+                            >
+                              <Code2 className="h-3.5 w-3.5" />
+                              <span>
+                                {expandedCodeIds[comp.id] ? 'Ẩn ví dụ' : 'Ví dụ sử dụng'}
+                              </span>
+                            </button>
+
+                            {searchQuery.trim() ? (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSearchQuery('');
+                                  selectSection(comp.group);
+                                }}
+                                className="inline-flex items-center gap-1 font-semibold text-brand hover:underline cursor-pointer"
+                              >
+                                <span>Mở Nhóm {comp.group}</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            ) : (
+                              <span className="font-mono">Nhóm {comp.group}</span>
+                            )}
+                          </div>
+                        </div>
+
+                        {expandedCodeIds[comp.id] && (() => {
+                          const exampleCode = getComponentUsageExample(
+                            comp.id,
+                            comp.codeName,
+                            comp.group,
+                          );
+                          const isCopied = copiedCodeId === comp.id;
+                          return (
+                            <div className="rounded-[10px] border border-edge-default bg-slate-950 p-3 text-slate-100">
+                              <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-400">
+                                <span className="font-mono">Ví dụ JSX · {comp.codeName}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    navigator.clipboard?.writeText(exampleCode);
+                                    setCopiedCodeId(comp.id);
+                                    window.setTimeout(() => {
+                                      setCopiedCodeId((curr) =>
+                                        curr === comp.id ? null : curr,
+                                      );
+                                    }, 1500);
+                                  }}
+                                  className="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:underline cursor-pointer"
+                                >
+                                  {isCopied ? (
+                                    <>
+                                      <Check className="h-3 w-3 text-emerald-400" />
+                                      <span className="text-emerald-300">Đã sao chép</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="h-3 w-3" />
+                                      <span>Chép JSX</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                              <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-200">
+                                <code>{exampleCode}</code>
+                              </pre>
+                            </div>
+                          );
+                        })()}
                       </div>
                     </article>
                   ))}
