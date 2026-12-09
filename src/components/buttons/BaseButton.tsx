@@ -21,13 +21,13 @@ export interface BaseButtonProps
 
 const PRIMARY_INTENT_STYLES: Record<ButtonIntent, string> = {
   brand:
-    'bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-active shadow-tactile',
+    'bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-active prism-btn-vivid',
   danger:
-    'bg-danger text-white hover:opacity-95 active:opacity-90 shadow-tactile',
+    'bg-danger text-white hover:bg-danger/92 active:bg-danger/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_16px_-4px_rgba(244,63,94,0.4)] hover:-translate-y-[1px]',
   success:
-    'bg-success text-white hover:opacity-95 active:opacity-90 shadow-tactile',
+    'bg-success text-white hover:bg-success/92 active:bg-success/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_16px_-4px_rgba(16,185,129,0.4)] hover:-translate-y-[1px]',
   neutral:
-    'bg-fg-primary text-canvas hover:opacity-92 active:opacity-85 shadow-tactile',
+    'bg-fg-primary text-canvas hover:opacity-92 active:opacity-85 shadow-raised hover:-translate-y-[1px]',
 };
 
 const OUTLINE_INTENT_STYLES: Record<ButtonIntent, string> = {
@@ -75,16 +75,17 @@ export const BaseButton = forwardRef<HTMLButtonElement, BaseButtonProps>(
     const isDisabled = disabled || isLoading;
 
     const variantClasses: Record<BaseButtonVariant, string> = {
-      // 1. Primary: Tactile Neo-Surface (bo góc 10px, vát sáng nổi khối 3D, lún nhẹ 1px khi nhấn)
+      // 1. Primary: Tactile Luminous CTA (vát sáng nổi 3D, tia sáng lướt nhẹ khi hover, lún đàn hồi khi nhấn)
       primary: cn(
-        'group/btn rounded-[10px] duration-150 active:translate-y-[1px] active:scale-[0.985]',
+        'group/btn overflow-hidden rounded-[11px] duration-200 active:translate-y-[1px] active:scale-[0.975]',
+        'before:pointer-events-none before:absolute before:inset-y-0 before:-left-2/3 before:w-1/2 before:-skew-x-20 before:bg-gradient-to-r before:from-transparent before:via-white/22 before:to-transparent before:transition-transform before:duration-500 hover:before:translate-x-[360%]',
         PRIMARY_INTENT_STYLES[intent],
       ),
-      // 2. Secondary: Soft Layered Surface (bo góc mềm 12px, nền chìm viền mảnh, nâng nổi thành Card khi hover)
+      // 2. Secondary: Elevated Tactile Surface (nền nổi viền sáng mảnh, nâng nhẹ kèm viền màu khi hover)
       secondary: cn(
-        'group/btn rounded-[12px] border border-edge-default bg-subtle text-fg-primary shadow-tactile duration-150',
-        'hover:-translate-y-[1px] hover:border-edge-strong hover:bg-surface-1 hover:shadow-raised',
-        'active:translate-y-0 active:scale-[0.985] active:shadow-none',
+        'group/btn rounded-[11px] border border-edge-default bg-surface-1 text-fg-primary shadow-tactile duration-200',
+        'hover:-translate-y-[1px] hover:border-brand/45 hover:bg-brand-soft/35 hover:shadow-raised',
+        'active:translate-y-0 active:scale-[0.975] active:shadow-none',
       ),
       // 3. Outline: Editorial Architectural Frame (bo góc sắc 8px, viền 1.5px + thanh chỉ báo đáy quét mở rộng khi hover)
       outline: cn(

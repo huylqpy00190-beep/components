@@ -217,8 +217,9 @@ export function SalesChart({
                         d={pathD}
                         fill="none"
                         stroke={s.color}
-                        strokeWidth="2.5"
+                        strokeWidth="2.8"
                         strokeLinecap="round"
+                        style={{ filter: 'drop-shadow(0 3px 6px rgba(15, 23, 42, 0.16))' }}
                       />
                       {pts.map((p, idx) => (
                         <circle
@@ -276,13 +277,15 @@ export function SalesChart({
 
                         return (
                           <rect
-                            key={s.id}
+                            key={`${mode}-${s.id}`}
                             x={bx}
                             y={by}
                             width={Math.max(4, singleW)}
                             height={Math.max(2, barH)}
-                            rx="3.5"
+                            rx="4"
                             fill={s.color}
+                            style={{ animationDelay: `${idx * 45}ms` }}
+                            className="prism-bar-enter"
                           />
                         );
                       })}
@@ -297,13 +300,15 @@ export function SalesChart({
 
                         return (
                           <rect
-                            key={s.id}
+                            key={`${mode}-${s.id}`}
                             x={centerX - barW / 2}
                             y={by}
                             width={barW}
                             height={Math.max(0, barH)}
-                            rx="2.5"
+                            rx="3"
                             fill={s.color}
+                            style={{ animationDelay: `${idx * 45}ms` }}
+                            className="prism-bar-enter"
                           />
                         );
                       })}

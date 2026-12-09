@@ -55,24 +55,30 @@ export function PricingCard({
   return (
     <article
       className={cn(
-        'relative flex flex-col justify-between rounded-[22px] p-6 transition-all duration-200',
+        'prism-card-vivid relative flex flex-col justify-between overflow-hidden rounded-[22px] p-6',
         isPopular &&
-          'border-2 border-brand bg-surface-1 shadow-floating lg:-translate-y-1.5',
+          'border-2 border-brand bg-surface-1 shadow-glow lg:-translate-y-1.5',
         isEnterprise &&
-          'border border-slate-700/80 bg-slate-950 text-slate-50 shadow-raised',
+          'border border-slate-700/80 bg-slate-950 text-slate-50 shadow-floating',
         tierVariant === 'standard' &&
-          'border border-edge-subtle bg-surface-1 shadow-tactile hover:border-edge-strong hover:shadow-raised',
+          'border border-edge-subtle bg-surface-1 shadow-raised',
         className,
       )}
       {...rest}
     >
-      {/* Top Popular Accent Ribbon */}
+      {/* Top Popular Accent Ribbon & Soft Ambient Aura */}
       {isPopular && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-8 top-0 h-[3px] rounded-b-full"
-          style={{ background: 'var(--ds-gradient-brand)' }}
-        />
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
+            style={{ background: 'var(--ds-gradient-brand)' }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-14 -top-14 h-36 w-36 rounded-full bg-brand/12 blur-2xl"
+          />
+        </>
       )}
 
       <div className="space-y-5">

@@ -47,7 +47,7 @@ export function FeatureCard({
   return (
     <article
       className={cn(
-        'group/feat relative flex overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-6 shadow-tactile transition-all duration-200 hover:-translate-y-0.5 hover:border-edge-strong hover:shadow-raised',
+        'group/feat prism-card-vivid relative flex overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-6 shadow-raised',
         variant === 'bento-horizontal'
           ? 'flex-col md:flex-row md:items-center justify-between gap-6'
           : 'flex-col justify-between gap-5',
@@ -55,6 +55,10 @@ export function FeatureCard({
       )}
       {...rest}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-brand/8 blur-2xl transition-all duration-300 group-hover/feat:scale-125 group-hover/feat:bg-brand/16"
+      />
       {/* Top Accent Bar for accent-border variant */}
       {variant === 'accent-border' && (
         <div

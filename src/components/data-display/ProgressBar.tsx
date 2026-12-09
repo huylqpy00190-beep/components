@@ -113,7 +113,7 @@ export function ProgressBar({
               backgroundImage: useGradient ? 'var(--ds-gradient-brand)' : undefined,
             }}
             className={cn(
-              'h-full rounded-full transition-all duration-300 ease-[var(--ds-ease-out-expo)]',
+              'prism-progress-live h-full rounded-full transition-all duration-400 ease-[var(--ds-ease-out-expo)]',
               !useGradient && FILL_COLORS[intent],
             )}
           />

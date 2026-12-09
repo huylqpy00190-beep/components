@@ -104,18 +104,19 @@ export function ProfileCard({
   return (
     <article
       className={cn(
-        'flex flex-col overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 shadow-tactile transition-all duration-200 hover:border-edge-strong hover:shadow-raised',
+        'prism-card-vivid flex flex-col overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 shadow-raised',
         className,
       )}
       {...rest}
     >
-      {/* Decorative Cover Header */}
+      {/* Decorative Luminous Cover Header */}
       <div
         aria-hidden="true"
-        className="relative h-22 w-full"
+        className="relative h-24 w-full overflow-hidden"
         style={{ background: coverGradient }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.28),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.34),transparent_58%)]" />
+        <div className="absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/15 blur-xl" />
       </div>
 
       <div className="flex flex-1 flex-col justify-between px-5 pb-5">

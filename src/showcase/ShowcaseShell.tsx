@@ -12,7 +12,7 @@ import {
   Tablet,
   X,
 } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
+import { useTheme, type AccentPreset } from '@/context/ThemeContext';
 import {
   COMPONENT_GROUPS,
   COMPONENT_REGISTRY,
@@ -47,8 +47,16 @@ const VIEWPORT_CONFIG: Record<
   mobile: { label: 'Mobile', maxWidthClass: 'max-w-[390px] mx-auto', badge: '390px' },
 };
 
+const ACCENT_SWATCHES: Array<{ key: AccentPreset; label: string; hex: string }> = [
+  { key: 'indigo', label: 'Indigo', hex: '#4F46E5' },
+  { key: 'violet', label: 'Violet', hex: '#7C3AED' },
+  { key: 'ocean', label: 'Ocean', hex: '#0284C7' },
+  { key: 'emerald', label: 'Emerald', hex: '#059669' },
+  { key: 'rose', label: 'Rose', hex: '#E11D48' },
+];
+
 export function ShowcaseShell() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, accent, setAccent } = useTheme();
   const [activePage, setActivePage] = useState<ActivePage>({ kind: 'getting-started' });
   const [openGroups, setOpenGroups] = useState<Record<ComponentGroupKey, boolean>>({
     A: true,
@@ -197,8 +205,8 @@ export function ShowcaseShell() {
                             className={cn(
                               'prism-focus-ring relative flex w-full items-center rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors cursor-pointer',
                               isSelected
-                                ? 'bg-subtle font-medium text-fg-primary before:absolute before:-left-[11px] before:top-1.5 before:bottom-1.5 before:w-[2px] before:bg-fg-primary'
-                                : 'text-fg-secondary hover:bg-subtle/50 hover:text-fg-primary',
+                                ? 'bg-brand-soft/80 font-semibold text-brand before:absolute before:-left-[11px] before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-full before:bg-brand'
+                                : 'text-fg-secondary hover:bg-subtle/70 hover:text-fg-primary',
                             )}
                           >
                             <span className="truncate">{comp.name}</span>
@@ -237,14 +245,14 @@ export function ShowcaseShell() {
               onClick={() => openStaticPage('getting-started')}
               className="prism-focus-ring flex items-center gap-2.5 rounded-lg py-1 text-left cursor-pointer"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-fg-primary text-xs font-bold text-canvas">
+              <span className="flex h-7.5 w-7.5 items-center justify-center rounded-lg text-xs font-bold text-white shadow-sm" style={{ background: 'var(--ds-gradient-brand)' }}>
                 P
               </span>
-              <span className="text-sm font-semibold tracking-tight text-fg-primary">
+              <span className="text-sm font-bold tracking-tight text-fg-primary">
                 Prism UI
               </span>
-              <span className="hidden sm:inline-flex rounded-full border border-edge-subtle bg-subtle px-2 py-0.5 text-[11px] font-medium text-fg-tertiary">
-                Docs
+              <span className="hidden sm:inline-flex rounded-full border border-brand-border bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand">
+                v2.5
               </span>
             </button>
           </div>
@@ -261,8 +269,35 @@ export function ShowcaseShell() {
             />
           </div>
 
-          {/* Chuyển khung nhìn & Chế độ Sáng/Tối */}
+          {/* Bộ chọn màu chủ đạo trực tiếp + Khung nhìn & Sáng/Tối */}
           <div className="flex items-center gap-2">
+            <div
+              role="group"
+              aria-label="Đổi màu chủ đạo toàn thư viện"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-edge-subtle bg-subtle/80 px-2.5 py-1.5"
+            >
+              {ACCENT_SWATCHES.map((sw) => {
+                const active = accent === sw.key;
+                return (
+                  <button
+                    key={sw.key}
+                    type="button"
+                    title={`Tông màu: ${sw.label}`}
+                    aria-label={`Tông màu ${sw.label}`}
+                    aria-pressed={active}
+                    onClick={() => setAccent(sw.key)}
+                    style={{ backgroundColor: sw.hex }}
+                    className={cn(
+                      'prism-focus-ring h-4 w-4 rounded-full transition-transform duration-150 cursor-pointer',
+                      active
+                        ? 'scale-120 ring-2 ring-offset-2 ring-offset-canvas ring-fg-primary'
+                        : 'opacity-75 hover:opacity-100 hover:scale-110',
+                    )}
+                  />
+                );
+              })}
+            </div>
+
             <div
               role="group"
               aria-label="Mô phỏng kích thước màn hình"

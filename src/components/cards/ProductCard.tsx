@@ -80,8 +80,8 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group/prod flex overflow-hidden rounded-[20px] border border-edge-subtle bg-surface-1 p-2.5 shadow-tactile transition-all duration-200 hover:-translate-y-0.5 hover:border-edge-strong hover:shadow-raised',
-        layout === 'horizontal' ? 'flex-col sm:flex-row gap-4' : 'flex-col gap-3',
+        'group/prod prism-card-vivid flex overflow-hidden rounded-[20px] border border-edge-subtle bg-surface-1 p-3 shadow-raised',
+        layout === 'horizontal' ? 'flex-col sm:flex-row gap-4' : 'flex-col gap-3.5',
         className,
       )}
       {...rest}

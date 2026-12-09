@@ -105,7 +105,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                   ? 'border-danger peer-checked:border-danger peer-checked:bg-danger'
                   : successMessage
                     ? 'border-success peer-checked:border-success peer-checked:bg-success'
-                    : 'border-edge-strong group-hover/chk:border-brand peer-checked:border-brand peer-checked:bg-brand',
+                    : 'border-edge-strong group-hover/chk:border-brand peer-checked:border-brand peer-checked:bg-brand peer-checked:shadow-[0_2px_10px_-1px_var(--ds-primary-glow)]',
                 indeterminate && 'border-brand bg-brand text-on-brand',
                 'text-transparent peer-checked:text-on-brand',
               )}

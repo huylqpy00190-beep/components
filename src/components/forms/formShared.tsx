@@ -54,7 +54,7 @@ export function getControlStateClasses({
 
   return cn(
     baseBg,
-    'border-edge-default text-fg-primary hover:border-edge-strong focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/18',
+    'border-edge-default text-fg-primary shadow-tactile transition-all duration-200 hover:border-brand/50 focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/16',
   );
 }
 

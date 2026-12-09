@@ -63,7 +63,7 @@ export function ComponentDocView({ component, onSelectComponent }: ComponentDocV
   };
 
   return (
-    <article className="mx-auto max-w-4xl space-y-10 pb-14">
+    <article key={component.id} className="prism-pop-enter mx-auto max-w-4xl space-y-10 pb-14">
       {/* 1. Đường dẫn nhóm & Tiêu đề rõ ràng, không mã thừa */}
       <header className="space-y-4">
         <div className="flex items-center gap-1.5 text-xs text-fg-tertiary">
@@ -170,7 +170,7 @@ export function ComponentDocView({ component, onSelectComponent }: ComponentDocV
         </div>
 
         {activeTab === 'preview' ? (
-          <div className="flex min-h-[300px] w-full items-center justify-center rounded-xl border border-edge-subtle bg-subtle/35 p-6 sm:p-10">
+          <div className="prism-preview-stage relative flex min-h-[340px] w-full items-center justify-center overflow-hidden rounded-2xl border border-edge-subtle p-6 sm:p-10 shadow-tactile">
             <Suspense
               fallback={<div className="h-32 w-full max-w-md rounded-xl prism-shimmer" />}
             >

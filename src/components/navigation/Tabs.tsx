@@ -163,12 +163,13 @@ export function Tabs({
       {/* Associated TabPanel when content is supplied */}
       {activeTab?.content !== undefined && (
         <div
+          key={activeTab.key}
           id={`${baseId}-panel-${activeTab.key}`}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${activeTab.key}`}
           tabIndex={0}
           className={cn(
-            'prism-focus-ring rounded-[var(--ds-radius-lg)]',
+            'prism-focus-ring prism-pop-enter rounded-[var(--ds-radius-lg)]',
             panelClassName,
           )}
         >

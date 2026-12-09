@@ -98,7 +98,7 @@ export const LoadingButton = forwardRef<HTMLButtonElement, LoadingButtonProps>(
             ? 'bg-danger text-white hover:opacity-95 shadow-tactile'
             : intent === 'neutral'
               ? 'border border-edge-default bg-surface-1 text-fg-primary hover:bg-surface-3 shadow-tactile'
-              : 'bg-brand text-on-brand hover:bg-brand-hover shadow-tactile';
+              : 'bg-brand text-on-brand hover:bg-brand-hover prism-btn-vivid';
 
     return (
       <button

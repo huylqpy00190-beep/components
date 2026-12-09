@@ -119,6 +119,7 @@ export function DataAndAppPreviews({ id }: { id: string }) {
 
   const [tableState, setTableState] = useState<'ready' | 'loading' | 'empty' | 'error'>('ready');
   const [page, setPage] = useState(1);
+  const [progressPct, setProgressPct] = useState(74);
   const [modalOpen, setModalOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -176,17 +177,68 @@ export function DataAndAppPreviews({ id }: { id: string }) {
 
     case 'E3':
       return (
-        <div className="w-full max-w-md space-y-4">
-          <ProgressBar value={68} label="Tiến độ hoàn thành dự án" showPercentage intent="brand" />
-          <ProgressBar value={92} label="Dung lượng lưu trữ hợp lệ" showPercentage intent="success" size="sm" />
+        <div className="w-full max-w-md space-y-5 rounded-2xl border border-edge-subtle bg-surface-1 p-6 shadow-raised">
+          <ProgressBar
+            value={progressPct}
+            useGradient
+            label="Tiến độ đồng bộ đám mây"
+            showPercentage
+          />
+          <ProgressBar
+            value={92}
+            label="Mục tiêu chất lượng SLA"
+            showPercentage
+            intent="success"
+            size="sm"
+          />
+          <div className="flex items-center justify-end gap-2 pt-1">
+            <SecondaryButton
+              size="sm"
+              onClick={() => setProgressPct((p) => Math.max(10, p - 15))}
+            >
+              -15%
+            </SecondaryButton>
+            <PrimaryButton
+              size="sm"
+              onClick={() => setProgressPct((p) => Math.min(100, p + 15))}
+            >
+              +15% Tiến độ
+            </PrimaryButton>
+          </div>
         </div>
       );
 
     case 'E4':
       return (
-        <div className="flex flex-wrap items-center justify-center gap-8">
-          <CircularProgress value={88} size={96} autoColorByScore centerLabel="88%" />
-          <CircularProgress value={64} size={96} intent="info" centerLabel="64%" />
+        <div className="flex flex-col items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-8 rounded-2xl border border-edge-subtle bg-surface-1 px-8 py-6 shadow-raised">
+            <CircularProgress
+              value={progressPct}
+              size={108}
+              useGradient
+              subLabel="Hiệu suất"
+            />
+            <CircularProgress
+              value={92}
+              size={108}
+              autoColorByScore
+              subLabel="Sức khỏe API"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <SecondaryButton
+              size="sm"
+              onClick={() => setProgressPct((p) => Math.max(15, p - 15))}
+            >
+              Giảm -15%
+            </SecondaryButton>
+            <PrimaryButton
+              size="sm"
+              onClick={() => setProgressPct((p) => Math.min(100, p + 15))}
+            >
+              Tăng +15%
+            </PrimaryButton>
+          </div>
         </div>
       );
 
@@ -285,14 +337,21 @@ export function DataAndAppPreviews({ id }: { id: string }) {
 
     case 'E9':
       return (
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <Badge intent="success">Thành công</Badge>
-          <Badge intent="warning">Cảnh báo</Badge>
-          <Badge intent="error">Lỗi xử lý</Badge>
-          <Badge intent="info">Thông tin</Badge>
-          <Badge intent="pending">Chờ duyệt</Badge>
-          <Badge intent="active">Đang bật</Badge>
-          <Badge intent="inactive">Đã tắt</Badge>
+        <div className="space-y-4 rounded-2xl border border-edge-subtle bg-surface-1 p-6 shadow-raised">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Badge intent="active">Trực tuyến (Live)</Badge>
+            <Badge intent="success">Đã thanh toán</Badge>
+            <Badge intent="warning">Sắp đến hạn</Badge>
+            <Badge intent="error">Lỗi kết nối</Badge>
+            <Badge intent="info">Bản mới v2.5</Badge>
+            <Badge intent="pending">Đang xử lý</Badge>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 border-t border-edge-subtle pt-4">
+            <Badge variant="solid" intent="brand">Nổi bật</Badge>
+            <Badge variant="solid" intent="success">Hoàn thành 100%</Badge>
+            <Badge variant="solid" intent="danger">Khẩn cấp</Badge>
+            <Badge variant="dot" pulseDot intent="info">Đồng bộ thời gian thực</Badge>
+          </div>
         </div>
       );
 

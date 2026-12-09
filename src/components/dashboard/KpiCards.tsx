@@ -127,8 +127,12 @@ export function KpiCards({
         return (
           <article
             key={kpi.id}
-            className="group/stat flex flex-col justify-between gap-3.5 rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 shadow-tactile transition-all duration-150 hover:border-edge-strong hover:shadow-raised"
+            className="group/stat prism-card-vivid relative flex flex-col justify-between gap-3.5 overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 shadow-raised"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand/8 blur-2xl transition-opacity duration-300 group-hover/stat:bg-brand/16"
+            />
             {/* Header */}
             <div className="flex items-start justify-between gap-2.5">
               <span className="text-xs sm:text-sm font-semibold text-fg-secondary truncate">

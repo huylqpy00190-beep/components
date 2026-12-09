@@ -91,10 +91,10 @@ export function NotificationCard({
   return (
     <article
       className={cn(
-        'relative flex items-start gap-3.5 overflow-hidden rounded-[16px] border p-4 transition-all duration-150',
+        'prism-card-vivid relative flex items-start gap-3.5 overflow-hidden rounded-[16px] border p-4',
         unread
-          ? 'border-brand-border/80 bg-surface-1 shadow-raised'
-          : 'border-edge-subtle bg-surface-1/75 hover:bg-surface-1',
+          ? 'border-brand-border bg-gradient-to-r from-brand-soft/45 via-surface-1 to-surface-1 shadow-raised'
+          : 'border-edge-subtle bg-surface-1/85 hover:bg-surface-1 shadow-tactile',
         className,
       )}
       {...rest}

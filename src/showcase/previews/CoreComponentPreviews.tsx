@@ -74,25 +74,66 @@ import {
 
 const PRODUCT_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
-  <rect width="600" height="450" fill="#F4F4F5"/>
-  <path d="M195 255 C195 162, 405 162, 405 255" fill="none" stroke="#18181B" stroke-width="24" stroke-linecap="round"/>
-  <rect x="165" y="232" width="52" height="100" rx="24" fill="#18181B"/>
-  <rect x="383" y="232" width="52" height="100" rx="24" fill="#18181B"/>
-  <rect x="180" y="248" width="24" height="68" rx="11" fill="#71717A"/>
-  <rect x="396" y="248" width="24" height="68" rx="11" fill="#71717A"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="55%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#ECFEFF"/>
+    </linearGradient>
+    <linearGradient id="hp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="470" cy="95" r="120" fill="#A5B4FC" opacity="0.38"/>
+  <circle cx="130" cy="360" r="110" fill="#67E8F9" opacity="0.35"/>
+  <ellipse cx="300" cy="366" rx="135" ry="18" fill="#6366F1" opacity="0.16"/>
+  <path d="M188 252 C188 152, 412 152, 412 252" fill="none" stroke="url(#hp)" stroke-width="26" stroke-linecap="round"/>
+  <rect x="158" y="226" width="58" height="110" rx="28" fill="url(#hp)"/>
+  <rect x="384" y="226" width="58" height="110" rx="28" fill="url(#hp)"/>
+  <rect x="174" y="244" width="28" height="74" rx="14" fill="#E0E7FF" opacity="0.55"/>
+  <rect x="398" y="244" width="28" height="74" rx="14" fill="#CFFAFE" opacity="0.55"/>
+</svg>`)}`;
+
+const KEYBOARD_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#kbg)"/>
+  <circle cx="480" cy="100" r="130" fill="#6366F1" opacity="0.24"/>
+  <rect x="95" y="145" width="410" height="165" rx="24" fill="#1E293B" stroke="#6366F1" stroke-opacity="0.5" stroke-width="3"/>
+  <g fill="#0F172A">
+    <rect x="120" y="170" width="42" height="34" rx="8"/><rect x="172" y="170" width="42" height="34" rx="8"/>
+    <rect x="224" y="170" width="42" height="34" rx="8"/><rect x="276" y="170" width="42" height="34" rx="8"/>
+    <rect x="328" y="170" width="42" height="34" rx="8"/><rect x="380" y="170" width="42" height="34" rx="8"/>
+    <rect x="120" y="214" width="62" height="34" rx="8"/><rect x="192" y="214" width="42" height="34" rx="8"/>
+    <rect x="244" y="214" width="42" height="34" rx="8"/><rect x="296" y="214" width="42" height="34" rx="8"/>
+    <rect x="195" y="258" width="210" height="32" rx="9"/>
+  </g>
+  <rect x="432" y="170" width="48" height="34" rx="8" fill="#8B5CF6"/>
+  <rect x="120" y="258" width="65" height="32" rx="9" fill="#06B6D4"/>
 </svg>`)}`;
 
 const COVER_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#18181B"/>
-      <stop offset="100%" stop-color="#3F3F46"/>
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#g)"/>
-  <circle cx="620" cy="140" r="140" fill="#52525B" opacity="0.35"/>
-  <path d="M0 360 Q260 280 520 350 T800 310 L800 500 L0 500 Z" fill="#09090B" opacity="0.75"/>
+  <circle cx="600" cy="145" r="95" fill="#FDBA74" opacity="0.82"/>
+  <path d="M0 335 Q240 230 480 325 T800 275 L800 500 L0 500 Z" fill="#1E1B4B" opacity="0.72"/>
+  <path d="M0 395 Q300 325 560 390 T800 365 L800 500 L0 500 Z" fill="#090D16" opacity="0.92"/>
 </svg>`)}`;
 
 const DEMO_SIDEBAR_SECTIONS = [
@@ -183,6 +224,9 @@ export function CoreComponentPreviews({ id }: { id: string }) {
   const [btnSize, setBtnSize] = useState<ButtonSize>('md');
   const [btnDisabled, setBtnDisabled] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [wishlisted, setWishlisted] = useState<Record<string, boolean>>({ p1: true });
+  const [yearlyBilling, setYearlyBilling] = useState(true);
+  const [tabVariant, setTabVariant] = useState<'underline' | 'pills' | 'lifted'>('pills');
   const [viewMode, setViewMode] = useState('list');
   const [following, setFollowing] = useState(false);
   const [cardState, setCardState] = useState<'ready' | 'loading' | 'empty'>('ready');
@@ -234,14 +278,14 @@ export function CoreComponentPreviews({ id }: { id: string }) {
               size={btnSize}
               disabled={btnDisabled}
               shortcut="⌘S"
-              onClick={() => toast.success('Đã nhấn PrimaryButton')}
+              onClick={() => toast.success('Đã lưu thay đổi thành công!')}
             >
               Lưu thay đổi
             </PrimaryButton>
             <SecondaryButton
               size={btnSize}
               disabled={btnDisabled}
-              onClick={() => toast.info('Đã nhấn SecondaryButton')}
+              onClick={() => toast.info('Đã mở tùy chọn phụ')}
             >
               Tùy chọn phụ
             </SecondaryButton>
@@ -256,6 +300,18 @@ export function CoreComponentPreviews({ id }: { id: string }) {
             <GhostButton size={btnSize} disabled={btnDisabled}>
               Hủy bỏ
             </GhostButton>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 border-t border-edge-subtle/70 pt-4">
+            <PrimaryButton size="sm" intent="success" disabled={btnDisabled}>
+              Phê duyệt ngay
+            </PrimaryButton>
+            <PrimaryButton size="sm" intent="danger" disabled={btnDisabled}>
+              Thu hồi quyền
+            </PrimaryButton>
+            <PrimaryButton size="sm" intent="neutral" disabled={btnDisabled}>
+              Lưu bản nháp
+            </PrimaryButton>
           </div>
         </div>
       );
@@ -408,21 +464,47 @@ export function CoreComponentPreviews({ id }: { id: string }) {
     // === NHÓM B: CARDS ===
     case 'B1':
       return (
-        <div className="w-full max-w-xs">
+        <div className="grid w-full max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
           <ProductCard
-            title="Tai nghe Chống ồn Chủ động Studio Gen 3"
-            category="Âm thanh"
+            title="Tai nghe Chống ồn Chủ động Prism Studio ANC Gen 3"
+            category="Âm thanh Hi-Res"
             imageUrl={PRODUCT_SVG}
             price={6490000}
             salePrice={4990000}
             statusBadge="Bán chạy"
+            statusTone="brand"
             rating={4.9}
-            reviewCount={128}
+            reviewCount={318}
+            isWishlisted={Boolean(wishlisted.p1)}
+            onToggleWishlist={() =>
+              setWishlisted((prev) => ({ ...prev, p1: !prev.p1 }))
+            }
             swatches={[
-              { id: 'black', name: 'Đen nhám', colorHex: '#18181B' },
-              { id: 'silver', name: 'Bạc', colorHex: '#D4D4D8' },
+              { id: 'indigo', name: 'Indigo Vũ trụ', colorHex: '#4F46E5' },
+              { id: 'cyan', name: 'Xanh Ngọc', colorHex: '#06B6D4' },
+              { id: 'obsidian', name: 'Đen Obsidian', colorHex: '#0F172A' },
             ]}
-            onAction={() => toast.success('Đã thêm sản phẩm vào giỏ hàng')}
+            onAction={() => toast.success('Đã thêm Prism Studio ANC vào giỏ hàng')}
+          />
+
+          <ProductCard
+            title="Bàn phím Cơ Không dây Khung Nhôm CNC 75% RGB"
+            category="Góc làm việc"
+            imageUrl={KEYBOARD_SVG}
+            price={3850000}
+            statusBadge="Mới ra mắt"
+            statusTone="success"
+            rating={4.8}
+            reviewCount={94}
+            isWishlisted={Boolean(wishlisted.p2)}
+            onToggleWishlist={() =>
+              setWishlisted((prev) => ({ ...prev, p2: !prev.p2 }))
+            }
+            swatches={[
+              { id: 'slate', name: 'Xám Titan', colorHex: '#334155' },
+              { id: 'violet', name: 'Tím Neon', colorHex: '#8B5CF6' },
+            ]}
+            onAction={() => toast.success('Đã thêm Bàn phím CNC 75% vào giỏ hàng')}
           />
         </div>
       );
@@ -433,17 +515,20 @@ export function CoreComponentPreviews({ id }: { id: string }) {
           <ProfileCard
             name="Nguyễn Minh Anh"
             role="Lead Product Designer"
-            handle="@minhanh"
+            handle="@minhanh.design"
             location="TP. Hồ Chí Minh"
             status="online"
             verified
-            bio="Thiết kế hệ thống giao diện tối giản, dễ hiểu và tối ưu trải nghiệm người dùng."
+            skills={['Design Systems', 'React 19', 'Motion UI']}
+            bio="Kiến tạo giao diện giàu chiều sâu xúc giác, chuyển động mượt và trực quan cho mọi người dùng."
             stats={[
-              { label: 'Dự án', value: '24' },
-              { label: 'Người theo dõi', value: following ? '1,421' : '1,420' },
+              { label: 'Dự án', value: '32' },
+              { label: 'Người theo dõi', value: following ? '2,841' : '2,840' },
+              { label: 'Đánh giá', value: '4.9★' },
             ]}
             isFollowing={following}
             onFollowChange={setFollowing}
+            onMessage={() => toast.info('Đã mở cửa sổ nhắn tin với Minh Anh')}
           />
         </div>
       );
@@ -501,21 +586,48 @@ export function CoreComponentPreviews({ id }: { id: string }) {
 
     case 'B5':
       return (
-        <div className="w-full max-w-sm">
-          <PricingCard
-            planName="Chuyên nghiệp (Pro)"
-            description="Đầy đủ tính năng cho nhóm phát triển sản phẩm."
-            price="490.000 ₫"
-            billingPeriod="/ tháng"
-            badgeText="Khuyên dùng"
-            tierVariant="popular"
-            features={[
-              { label: 'Không giới hạn thành viên & dự án', included: true },
-              { label: 'Xuất báo cáo tự động hàng tuần', included: true },
-              { label: 'Hỗ trợ kỹ thuật ưu tiên 24/7', included: true },
+        <div className="flex w-full max-w-2xl flex-col items-center gap-5">
+          <ToggleButtonGroup
+            size="sm"
+            value={yearlyBilling ? 'year' : 'month'}
+            onChange={(v) => setYearlyBilling(v === 'year')}
+            options={[
+              { value: 'month', label: 'Thanh toán Tháng' },
+              { value: 'year', label: 'Thanh toán Năm (-20%)' },
             ]}
-            onSelectPlan={() => toast.success('Đã chọn gói Chuyên nghiệp')}
           />
+
+          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+            <PricingCard
+              planName="Khởi đầu (Starter)"
+              description="Trọn bộ công cụ cốt lõi cho cá nhân và dự án nhỏ."
+              price="Miễn phí"
+              billingPeriod="trọn đời"
+              tierVariant="standard"
+              features={[
+                { label: 'Tối đa 3 dự án hoạt động', included: true },
+                { label: 'Thư viện 81 UI Components', included: true },
+                { label: 'Xuất báo cáo tự động hàng tuần', included: false },
+              ]}
+              onSelectPlan={() => toast.info('Đã chọn gói Starter')}
+            />
+
+            <PricingCard
+              planName="Chuyên nghiệp (Pro)"
+              description="Đầy đủ tính năng cộng tác và phân tích chuyên sâu."
+              price={yearlyBilling ? '390.000 ₫' : '490.000 ₫'}
+              originalPrice={yearlyBilling ? '490.000 ₫' : undefined}
+              billingPeriod="/ tháng"
+              badgeText="Phổ biến nhất"
+              tierVariant="popular"
+              features={[
+                { label: 'Không giới hạn thành viên & dự án', included: true, highlight: true },
+                { label: 'Xuất báo cáo tự động hàng tuần', included: true },
+                { label: 'Hỗ trợ kỹ thuật ưu tiên 24/7', included: true },
+              ]}
+              onSelectPlan={() => toast.success('Đã chọn gói Chuyên nghiệp (Pro)')}
+            />
+          </div>
         </div>
       );
 
@@ -686,11 +798,23 @@ export function CoreComponentPreviews({ id }: { id: string }) {
 
     case 'C6':
       return (
-        <div className="w-full max-w-lg">
+        <div className="w-full max-w-lg space-y-4">
+          <div className="flex justify-end">
+            <ToggleButtonGroup
+              size="sm"
+              value={tabVariant}
+              onChange={(v) => setTabVariant(v as 'underline' | 'pills' | 'lifted')}
+              options={[
+                { value: 'pills', label: 'Viên thuốc (Pills)' },
+                { value: 'underline', label: 'Gạch chân' },
+                { value: 'lifted', label: 'Thẻ nổi' },
+              ]}
+            />
+          </div>
           <Tabs
-            variant="underline"
+            variant={tabVariant}
             defaultValue="general"
-            panelClassName="rounded-lg border border-edge-subtle bg-surface-1 p-4 text-sm text-fg-secondary"
+            panelClassName="rounded-xl border border-edge-subtle bg-surface-1 p-4 text-sm text-fg-secondary shadow-tactile"
             items={[
               {
                 key: 'general',

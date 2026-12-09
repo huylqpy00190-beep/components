@@ -77,15 +77,13 @@ export function CircularProgress({
           className="-rotate-90 transform"
           aria-hidden="true"
         >
-          {useGradient && (
             <defs>
               <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4F46E5" />
-                <stop offset="55%" stopColor="#7C3AED" />
-                <stop offset="100%" stopColor="#06B6D4" />
+                <stop offset="0%" stopColor="var(--ds-primary)" />
+                <stop offset="60%" stopColor="var(--ds-accent-violet)" />
+                <stop offset="100%" stopColor="var(--ds-accent)" />
               </linearGradient>
             </defs>
-          )}
 
           {/* Background Track */}
           <circle
@@ -108,6 +106,7 @@ export function CircularProgress({
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
             strokeLinecap="round"
+            style={{ filter: 'drop-shadow(0 2px 6px var(--ds-primary-glow))' }}
             className="transition-[stroke-dashoffset,stroke] duration-500 ease-[var(--ds-ease-out-expo)]"
           />
         </svg>

@@ -201,7 +201,8 @@ export function RevenueOverview({
             >
               <defs>
                 <linearGradient id={areaGradId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--ds-primary)" stopOpacity="0.30" />
+                  <stop offset="0%" stopColor="var(--ds-primary)" stopOpacity="0.36" />
+                  <stop offset="65%" stopColor="var(--ds-primary)" stopOpacity="0.08" />
                   <stop offset="100%" stopColor="var(--ds-primary)" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
@@ -239,9 +240,10 @@ export function RevenueOverview({
                 d={actualLine}
                 fill="none"
                 stroke="var(--ds-primary)"
-                strokeWidth="2.8"
+                strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                style={{ filter: 'drop-shadow(0 4px 10px var(--ds-primary-glow))' }}
               />
 
               {/* Hover Crosshair */}

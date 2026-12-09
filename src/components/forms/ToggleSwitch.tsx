@@ -123,16 +123,15 @@ export function ToggleSwitch({
             'prism-focus-ring prism-touch-target relative inline-flex shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-55',
             TRACK_SIZES[size],
             errorMessage
-              ? 'bg-danger'
+              ? 'bg-danger shadow-[0_2px_10px_-1px_rgba(244,63,94,0.35)]'
               : isChecked
-                ? 'bg-brand'
-                : 'bg-edge-default hover:bg-edge-strong',
+                ? 'bg-brand shadow-[0_3px_12px_-1px_var(--ds-primary-glow),inset_0_1px_0_rgba(255,255,255,0.28)]'
+                : 'bg-edge-default hover:bg-edge-strong shadow-inner',
           )}
         >
           <span
             className={cn(
-              'pointer-events-none flex items-center justify-center rounded-full shadow-raised transition-transform duration-200 ease-[var(--ds-ease-spring)]',
-              isChecked && !errorMessage ? 'bg-on-brand text-brand' : 'bg-white text-fg-primary',
+              'pointer-events-none flex items-center justify-center rounded-full bg-white text-fg-primary shadow-raised transition-transform duration-200 ease-[var(--ds-ease-spring)]',
               THUMB_SIZES[size].box,
               isChecked ? THUMB_SIZES[size].translateOn : 'translate-x-0',
             )}

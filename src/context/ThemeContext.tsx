@@ -1,22 +1,35 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
+export type AccentPreset = 'indigo' | 'violet' | 'ocean' | 'emerald' | 'rose';
 
 interface ThemeContextValue {
   theme: ThemeMode;
   setTheme: (mode: ThemeMode) => void;
   toggleTheme: () => void;
+  accent: AccentPreset;
+  setAccent: (preset: AccentPreset) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = 'prism-craft-theme';
+const ACCENT_KEY = 'prism-craft-accent';
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'light';
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';
+  });
+
+  const [accent, setAccentState] = useState<AccentPreset>(() => {
+    if (typeof window === 'undefined') return 'indigo';
+    const saved = window.localStorage.getItem(ACCENT_KEY) as AccentPreset | null;
+    if (saved && ['indigo', 'violet', 'ocean', 'emerald', 'rose'].includes(saved)) {
+      return saved;
+    }
+    return 'indigo';
   });
 
   useEffect(() => {
@@ -24,11 +37,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-accent', accent);
+    window.localStorage.setItem(ACCENT_KEY, accent);
+  }, [accent]);
+
   const setTheme = (mode: ThemeMode) => setThemeState(mode);
   const toggleTheme = () => setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const setAccent = (preset: AccentPreset) => setAccentState(preset);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, accent, setAccent }}>
       {children}
     </ThemeContext.Provider>
   );

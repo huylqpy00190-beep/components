@@ -42,15 +42,15 @@ const SOFT_STYLES: Record<BadgeIntent, string> = {
 };
 
 const SOLID_STYLES: Record<BadgeIntent, string> = {
-  success: 'bg-success text-white',
-  warning: 'bg-warning text-white',
-  error: 'bg-danger text-white',
-  danger: 'bg-danger text-white',
-  info: 'bg-info text-white',
-  pending: 'bg-accent-violet text-white',
-  active: 'bg-brand text-on-brand',
+  success: 'bg-success text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_-2px_rgba(16,185,129,0.4)]',
+  warning: 'bg-warning text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_-2px_rgba(245,158,11,0.4)]',
+  error: 'bg-danger text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_-2px_rgba(244,63,94,0.4)]',
+  danger: 'bg-danger text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_-2px_rgba(244,63,94,0.4)]',
+  info: 'bg-info text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_8px_-2px_rgba(14,165,233,0.4)]',
+  pending: 'bg-accent-violet text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]',
+  active: 'bg-brand text-on-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_10px_-2px_var(--ds-primary-glow)]',
   inactive: 'bg-muted text-fg-secondary',
-  brand: 'bg-brand text-on-brand',
+  brand: 'bg-brand text-on-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_10px_-2px_var(--ds-primary-glow)]',
   neutral: 'bg-fg-primary text-canvas',
 };
 

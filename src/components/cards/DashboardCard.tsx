@@ -61,8 +61,8 @@ export function DashboardCard({
   ...rest
 }: DashboardCardProps) {
   const variantClasses: Record<DashboardCardVariant, string> = {
-    default: 'border border-edge-subtle bg-surface-1 shadow-tactile',
-    elevated: 'border border-edge-subtle bg-surface-1 shadow-raised',
+    default: 'border border-edge-subtle bg-surface-1 shadow-raised',
+    elevated: 'border border-edge-subtle bg-surface-1 shadow-floating',
     subtle: 'border border-edge-subtle bg-subtle/65',
   };
 
@@ -70,17 +70,17 @@ export function DashboardCard({
     <section
       aria-busy={isLoading || isRefreshing || undefined}
       className={cn(
-        'flex flex-col overflow-hidden rounded-[var(--ds-radius-xl)] transition-colors',
+        'flex flex-col overflow-hidden rounded-[var(--ds-radius-xl)] transition-all duration-200 hover:border-edge-default',
         variantClasses[variant],
         className,
       )}
       {...rest}
     >
       {/* Header */}
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-edge-subtle px-5 py-4">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-edge-subtle bg-subtle/35 px-5 py-4">
         <div className="flex min-w-0 items-start gap-3">
           {icon && (
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-edge-subtle bg-subtle text-brand">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-brand-border/70 bg-brand-soft text-brand shadow-2xs">
               {icon}
             </span>
           )}

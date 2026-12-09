@@ -274,7 +274,7 @@ export function GettingStartedView({ onSelectComponent }: GettingStartedViewProp
             </div>
 
             {demoTab === 'preview' ? (
-              <div className="flex items-center justify-center rounded-xl border border-edge-subtle bg-subtle/40 p-6 sm:p-10">
+              <div className="prism-preview-stage flex items-center justify-center rounded-2xl border border-edge-subtle p-6 sm:p-10 shadow-tactile">
                 <div className="w-full max-w-md space-y-4 rounded-xl border border-edge-subtle bg-surface-1 p-6 shadow-tactile">
                   <div className="space-y-1">
                     <h3 className="text-base font-semibold text-fg-primary">

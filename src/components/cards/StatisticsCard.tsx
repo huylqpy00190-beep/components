@@ -92,13 +92,16 @@ export function StatisticsCard({
           : undefined
       }
       className={cn(
-        'group/stat prism-focus-ring relative flex flex-col justify-between gap-4 rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 shadow-tactile transition-all duration-150',
-        onClick && 'cursor-pointer hover:-translate-y-0.5 hover:border-edge-strong hover:shadow-raised',
-        !onClick && 'hover:border-edge-default',
+        'group/stat prism-focus-ring prism-card-vivid relative flex flex-col justify-between gap-4 overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 shadow-raised',
+        onClick && 'cursor-pointer',
         className,
       )}
       {...rest}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand/8 blur-2xl transition-opacity duration-300 group-hover/stat:bg-brand/16"
+      />
       {isLoading ? (
         <div className="space-y-3" role="status" aria-label="Đang tải chỉ số">
           <div className="flex items-center justify-between">
