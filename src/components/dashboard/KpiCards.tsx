@@ -146,41 +146,44 @@ export function KpiCards({
               )}
             </div>
 
-            {/* Value + Sparkline */}
-            <div className="flex items-end justify-between gap-3">
-              <div className="prism-nums text-2xl sm:text-[26px] font-bold tracking-tight text-fg-primary truncate">
+            {/* Primary Full-Width KPI Value */}
+            <div className="min-w-0">
+              <div className="prism-nums text-xl sm:text-2xl font-bold tracking-tight text-fg-primary break-words">
                 {kpi.value}
               </div>
-              {kpi.sparklineData && kpi.sparklineData.length > 1 && (
-                <MiniSparkline
-                  data={kpi.sparklineData}
-                  strokeColor={cfg.stroke}
-                  height={36}
-                  className="h-9 w-22 shrink-0"
-                />
-              )}
             </div>
 
-            {/* Trend & Target Progress */}
+            {/* Trend, Sparkline & Target Progress */}
             <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <Badge
-                  size="sm"
-                  intent={trendIntent}
-                  icon={
-                    kpi.trend === 'up' ? (
-                      <ArrowUpRight className="h-3 w-3" />
-                    ) : kpi.trend === 'down' ? (
-                      <ArrowDownRight className="h-3 w-3" />
-                    ) : (
-                      <Minus className="h-3 w-3" />
-                    )
-                  }
-                >
-                  {formattedDelta}
-                </Badge>
-                {kpi.comparisonText && (
-                  <span className="text-fg-tertiary truncate">{kpi.comparisonText}</span>
+              <div className="flex items-end justify-between gap-2">
+                <div className="min-w-0 space-y-1 text-xs">
+                  <Badge
+                    size="sm"
+                    intent={trendIntent}
+                    icon={
+                      kpi.trend === 'up' ? (
+                        <ArrowUpRight className="h-3 w-3" />
+                      ) : kpi.trend === 'down' ? (
+                        <ArrowDownRight className="h-3 w-3" />
+                      ) : (
+                        <Minus className="h-3 w-3" />
+                      )
+                    }
+                  >
+                    {formattedDelta}
+                  </Badge>
+                  {kpi.comparisonText && (
+                    <p className="text-fg-tertiary truncate">{kpi.comparisonText}</p>
+                  )}
+                </div>
+
+                {kpi.sparklineData && kpi.sparklineData.length > 1 && (
+                  <MiniSparkline
+                    data={kpi.sparklineData}
+                    strokeColor={cfg.stroke}
+                    height={34}
+                    className="h-8 w-20 shrink-0"
+                  />
                 )}
               </div>
 

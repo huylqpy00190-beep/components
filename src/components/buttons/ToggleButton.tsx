@@ -243,7 +243,7 @@ export function ToggleButtonGroup({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex items-center gap-1 rounded-[12px] border border-edge-subtle bg-subtle p-1',
+        'inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[12px] border border-edge-subtle bg-subtle p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         fullWidth && 'flex w-full',
         disabled && 'opacity-50 pointer-events-none',
         className,
@@ -266,7 +266,7 @@ export function ToggleButtonGroup({
             onClick={() => handleSelect(opt.value)}
             onKeyDown={(e) => handleKeyDown(idx, e)}
             className={cn(
-              'prism-focus-ring prism-touch-target inline-flex items-center justify-center rounded-[8px] font-semibold transition-all duration-150 select-none cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed',
+              'prism-focus-ring prism-touch-target inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[8px] font-semibold transition-all duration-150 select-none cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed',
               itemSizeClasses[size],
               fullWidth && 'flex-1',
               active

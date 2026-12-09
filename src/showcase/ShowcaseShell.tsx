@@ -1,270 +1,278 @@
 import { Suspense, lazy, useMemo, useState } from 'react';
 import {
-  ArrowRight,
-  Check,
-  Code2,
-  Compass,
-  Copy,
-  Layers,
+  BookOpen,
+  ChevronDown,
   Menu,
   Monitor,
   Moon,
+  Palette,
   Search,
   Smartphone,
   Sun,
   Tablet,
   X,
-  CheckCircle2,
-  Clock,
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import {
   COMPONENT_GROUPS,
   COMPONENT_REGISTRY,
   type ComponentGroupKey,
-  type PriorityTier,
 } from '@/registry/componentRegistry';
-const LibraryOverviewView = lazy(() =>
-  import('@/showcase/LibraryOverviewView').then((m) => ({ default: m.LibraryOverviewView })),
+import { cn } from '@/lib/cn';
+import { useEscapeKey, useScrollLock } from '@/hooks/useOverlayTriggers';
+
+const GettingStartedView = lazy(() =>
+  import('@/showcase/GettingStartedView').then((m) => ({ default: m.GettingStartedView })),
 );
 const DesignSystemView = lazy(() =>
   import('@/showcase/DesignSystemView').then((m) => ({ default: m.DesignSystemView })),
 );
-const ButtonShowcase = lazy(() =>
-  import('@/showcase/ButtonShowcase').then((m) => ({ default: m.ButtonShowcase })),
+const ComponentDocView = lazy(() =>
+  import('@/showcase/ComponentDocView').then((m) => ({ default: m.ComponentDocView })),
 );
-const CardShowcase = lazy(() =>
-  import('@/showcase/CardShowcase').then((m) => ({ default: m.CardShowcase })),
-);
-const NavigationShowcase = lazy(() =>
-  import('@/showcase/NavigationShowcase').then((m) => ({ default: m.NavigationShowcase })),
-);
-const FormShowcase = lazy(() =>
-  import('@/showcase/FormShowcase').then((m) => ({ default: m.FormShowcase })),
-);
-const DataDisplayShowcase = lazy(() =>
-  import('@/showcase/DataDisplayShowcase').then((m) => ({ default: m.DataDisplayShowcase })),
-);
-const FeedbackShowcase = lazy(() =>
-  import('@/showcase/FeedbackShowcase').then((m) => ({ default: m.FeedbackShowcase })),
-);
-const VisualShowcase = lazy(() =>
-  import('@/showcase/VisualShowcase').then((m) => ({ default: m.VisualShowcase })),
-);
-const DashboardShowcase = lazy(() =>
-  import('@/showcase/DashboardShowcase').then((m) => ({ default: m.DashboardShowcase })),
-);
-import { cn } from '@/lib/cn';
-import { useEscapeKey, useScrollLock } from '@/hooks/useOverlayTriggers';
-import { getComponentUsageExample } from '@/showcase/usageExamples';
 
-type ActiveSection = 'overview' | 'design-system' | ComponentGroupKey;
+type ActivePage =
+  | { kind: 'getting-started' }
+  | { kind: 'tokens' }
+  | { kind: 'component'; id: string };
+
 type ViewportPreset = 'desktop' | 'tablet' | 'mobile';
 
-const VIEWPORT_CONFIG: Record<ViewportPreset, { label: string; maxWidthClass: string; badge: string }> = {
-  desktop: { label: 'Desktop', maxWidthClass: 'max-w-full', badge: 'Fluid 100%' },
+const VIEWPORT_CONFIG: Record<
+  ViewportPreset,
+  { label: string; maxWidthClass: string; badge: string }
+> = {
+  desktop: { label: 'Desktop', maxWidthClass: 'max-w-full', badge: '100%' },
   tablet: { label: 'Tablet', maxWidthClass: 'max-w-[768px] mx-auto', badge: '768px' },
   mobile: { label: 'Mobile', maxWidthClass: 'max-w-[390px] mx-auto', badge: '390px' },
 };
 
-const PRIORITY_BADGE_STYLES: Record<PriorityTier, string> = {
-  P0: 'bg-brand-soft text-brand border-brand-border',
-  P1: 'bg-success-soft text-success-fg border-success-border',
-  P2: 'bg-info-soft text-info-fg border-info-border',
-  P3: 'bg-accent-violet-soft text-accent-violet border-edge-subtle',
-};
-
 export function ShowcaseShell() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<ActiveSection>('overview');
+  const [activePage, setActivePage] = useState<ActivePage>({ kind: 'getting-started' });
+  const [openGroups, setOpenGroups] = useState<Record<ComponentGroupKey, boolean>>({
+    A: true,
+    B: false,
+    C: false,
+    D: true,
+    E: false,
+    F: false,
+    G: false,
+    H: false,
+  });
   const [viewport, setViewport] = useState<ViewportPreset>('desktop');
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [expandedCodeIds, setExpandedCodeIds] = useState<Record<string, boolean>>({});
-  const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
 
   useEscapeKey(() => setMobileMenuOpen(false), mobileMenuOpen);
   useScrollLock(mobileMenuOpen);
 
-  const readyCount = useMemo(
-    () => COMPONENT_REGISTRY.filter((item) => item.status === 'ready').length,
-    [],
-  );
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredComponents = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return COMPONENT_REGISTRY.filter((item) => {
-      // Khi có từ khóa tìm kiếm, tìm trên toàn bộ 81 Components thuộc cả 8 nhóm
-      if (query) {
-        return (
-          item.name.toLowerCase().includes(query) ||
-          item.codeName.toLowerCase().includes(query) ||
-          item.archetype.toLowerCase().includes(query) ||
-          item.summary.toLowerCase().includes(query) ||
-          item.id.toLowerCase().includes(query)
-        );
-      }
-      return activeSection === 'design-system' || activeSection === 'overview'
-        ? true
-        : item.group === activeSection;
-    });
-  }, [activeSection, searchQuery]);
+  const matchingComponents = useMemo(() => {
+    if (!normalizedQuery) return COMPONENT_REGISTRY;
+    return COMPONENT_REGISTRY.filter(
+      (item) =>
+        item.name.toLowerCase().includes(normalizedQuery) ||
+        item.codeName.toLowerCase().includes(normalizedQuery) ||
+        item.summary.toLowerCase().includes(normalizedQuery),
+    );
+  }, [normalizedQuery]);
 
-  const currentGroupMeta = useMemo(
-    () => COMPONENT_GROUPS.find((g) => g.key === activeSection),
-    [activeSection],
-  );
+  const activeComponent = useMemo(() => {
+    if (activePage.kind !== 'component') return null;
+    return COMPONENT_REGISTRY.find((c) => c.id === activePage.id) ?? COMPONENT_REGISTRY[0];
+  }, [activePage]);
 
-  const selectSection = (section: ActiveSection) => {
-    setActiveSection(section);
+  const openComponentPage = (componentId: string) => {
+    const found = COMPONENT_REGISTRY.find((c) => c.id === componentId);
+    if (found) {
+      setOpenGroups((prev) => ({ ...prev, [found.group]: true }));
+    }
+    setActivePage({ kind: 'component', id: componentId });
     setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openStaticPage = (kind: 'getting-started' | 'tokens') => {
+    setActivePage({ kind });
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const toggleGroupAccordion = (key: ComponentGroupKey) => {
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   const renderSidebarNav = () => (
-    <nav aria-label="Danh mục thư viện UI" className="space-y-6">
-      <div>
-        <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-fg-tertiary">
-          Nền tảng hệ thống
+    <nav aria-label="Danh mục tài liệu Prism UI" className="space-y-6 text-sm">
+      {/* Khối Bắt đầu */}
+      <div className="space-y-1">
+        <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-fg-tertiary">
+          Bắt đầu
         </p>
-        <div className="mt-1.5 space-y-1">
-          <button
-            type="button"
-            onClick={() => selectSection('overview')}
-            className={cn(
-              'prism-focus-ring flex w-full items-center justify-between rounded-[var(--ds-radius-md)] px-3 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer',
-              activeSection === 'overview'
-                ? 'bg-brand-soft text-brand font-semibold'
-                : 'text-fg-secondary hover:bg-surface-3 hover:text-fg-primary',
-            )}
-          >
-            <span className="flex items-center gap-2.5">
-              <Compass className="h-4 w-4 shrink-0" />
-              <span>Tổng quan Thư viện</span>
-            </span>
-            <span className="prism-nums rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand">
-              81/81
-            </span>
-          </button>
+        <button
+          type="button"
+          onClick={() => openStaticPage('getting-started')}
+          className={cn(
+            'prism-focus-ring flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer',
+            activePage.kind === 'getting-started'
+              ? 'bg-subtle font-semibold text-fg-primary'
+              : 'text-fg-secondary hover:bg-subtle/60 hover:text-fg-primary',
+          )}
+        >
+          <BookOpen className="h-4 w-4 shrink-0" />
+          <span>Hướng dẫn 3 bước</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => selectSection('design-system')}
-            className={cn(
-              'prism-focus-ring flex w-full items-center justify-between rounded-[var(--ds-radius-md)] px-3 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer',
-              activeSection === 'design-system'
-                ? 'bg-brand-soft text-brand font-semibold'
-                : 'text-fg-secondary hover:bg-surface-3 hover:text-fg-primary',
-            )}
-          >
-            <span className="flex items-center gap-2.5">
-              <Layers className="h-4 w-4 shrink-0" />
-              <span>Design System</span>
-            </span>
-            <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success-fg">
-              Tokens
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => openStaticPage('tokens')}
+          className={cn(
+            'prism-focus-ring flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer',
+            activePage.kind === 'tokens'
+              ? 'bg-subtle font-semibold text-fg-primary'
+              : 'text-fg-secondary hover:bg-subtle/60 hover:text-fg-primary',
+          )}
+        >
+          <Palette className="h-4 w-4 shrink-0" />
+          <span>Bảng màu &amp; Kiểu chữ</span>
+        </button>
       </div>
 
-      <div>
-        <div className="flex items-center justify-between px-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-fg-tertiary">
-            8 Nhóm Components
-          </p>
-          <span className="text-[11px] font-mono text-fg-tertiary prism-nums">
-            {readyCount}/{COMPONENT_REGISTRY.length}
-          </span>
-        </div>
-        <div className="mt-1.5 space-y-1">
-          {COMPONENT_GROUPS.map((group) => {
-            const itemsInGroup = COMPONENT_REGISTRY.filter((c) => c.group === group.key);
-            const readyInGroup = itemsInGroup.filter((c) => c.status === 'ready').length;
-            const isActive = activeSection === group.key;
+      {/* Cây điều hướng từng Component theo 8 nhóm */}
+      <div className="space-y-2">
+        <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-fg-tertiary">
+          Danh sách Component
+        </p>
 
-            return (
-              <button
-                key={group.key}
-                type="button"
-                onClick={() => selectSection(group.key)}
-                className={cn(
-                  'prism-focus-ring flex w-full items-center justify-between rounded-[var(--ds-radius-md)] px-3 py-2 text-left text-sm transition-colors',
-                  isActive
-                    ? 'bg-brand-soft text-brand font-semibold'
-                    : 'text-fg-secondary hover:bg-surface-3 hover:text-fg-primary',
-                )}
-              >
-                <span className="truncate">
-                  <span className="font-mono text-xs opacity-75 mr-2">{group.key}.</span>
-                  {group.title.replace(' Components', '')}
-                </span>
-                <span className="ml-2 shrink-0 rounded-full border border-edge-subtle bg-surface-1 px-2 py-0.5 text-[11px] font-mono text-fg-tertiary prism-nums">
-                  {readyInGroup}/{itemsInGroup.length}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        {normalizedQuery && matchingComponents.length === 0 ? (
+          <p className="px-2.5 py-3 text-xs text-fg-tertiary">
+            Không tìm thấy Component phù hợp với "{searchQuery}".
+          </p>
+        ) : (
+          <div className="space-y-1.5">
+            {COMPONENT_GROUPS.map((group) => {
+              const itemsInGroup = matchingComponents.filter((c) => c.group === group.key);
+              if (itemsInGroup.length === 0) return null;
+
+              const isExpanded = Boolean(normalizedQuery) || openGroups[group.key];
+              const hasActiveChild =
+                activePage.kind === 'component' &&
+                itemsInGroup.some((c) => c.id === activePage.id);
+
+              return (
+                <div key={group.key} className="space-y-1">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleGroupAccordion(group.key)}
+                    className={cn(
+                      'prism-focus-ring flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[13px] font-semibold transition-colors cursor-pointer',
+                      hasActiveChild
+                        ? 'text-fg-primary'
+                        : 'text-fg-secondary hover:bg-subtle/60 hover:text-fg-primary',
+                    )}
+                  >
+                    <span>{group.viTitle}</span>
+                    <ChevronDown
+                      className={cn(
+                        'h-3.5 w-3.5 shrink-0 text-fg-tertiary transition-transform duration-150',
+                        !isExpanded && '-rotate-90',
+                      )}
+                    />
+                  </button>
+
+                  {isExpanded && (
+                    <div className="ml-3 border-l border-edge-subtle pl-2.5 space-y-0.5">
+                      {itemsInGroup.map((comp) => {
+                        const isSelected =
+                          activePage.kind === 'component' && activePage.id === comp.id;
+
+                        return (
+                          <button
+                            key={comp.id}
+                            type="button"
+                            onClick={() => openComponentPage(comp.id)}
+                            className={cn(
+                              'prism-focus-ring relative flex w-full items-center rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors cursor-pointer',
+                              isSelected
+                                ? 'bg-subtle font-medium text-fg-primary before:absolute before:-left-[11px] before:top-1.5 before:bottom-1.5 before:w-[2px] before:bg-fg-primary'
+                                : 'text-fg-secondary hover:bg-subtle/50 hover:text-fg-primary',
+                            )}
+                          >
+                            <span className="truncate">{comp.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </nav>
   );
 
   return (
-    <div className="min-h-screen bg-canvas text-fg-primary flex flex-col">
-      {/* Top Sticky Control Header */}
-      <header className="sticky top-0 z-30 h-16 border-b border-edge-subtle prism-glass">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen flex flex-col bg-canvas text-fg-primary">
+      {/* Topbar tối giản kiểu shadcn/ui · Vercel */}
+      <header className="sticky top-0 z-30 h-14 border-b border-edge-subtle bg-canvas/90 backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
+          {/* Logo tối giản */}
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Mở danh mục điều hướng"
-              className="prism-focus-ring inline-flex h-10 w-10 items-center justify-center rounded-[var(--ds-radius-md)] border border-edge-subtle bg-surface-1 text-fg-primary lg:hidden"
+              aria-label="Mở danh mục Component"
+              className="prism-focus-ring inline-flex h-9 w-9 items-center justify-center rounded-lg border border-edge-subtle text-fg-secondary hover:bg-subtle lg:hidden cursor-pointer"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" />
             </button>
-            <div className="flex items-center gap-2.5">
-              <div
-                className="flex h-9 w-9 items-center justify-center rounded-[var(--ds-radius-md)] text-sm font-bold text-white shadow-tactile"
-                style={{ background: 'var(--ds-gradient-brand)' }}
-              >
-                PC
-              </div>
-              <div>
-                <h1 className="text-sm sm:text-base font-bold tracking-tight leading-none">
-                  PRISM CRAFT UI
-                </h1>
-                <p className="mt-0.5 text-[11px] text-fg-tertiary hidden sm:block">
-                  Multi-Archetype Component Library · 81 Specs
-                </p>
-              </div>
-            </div>
+
+            <button
+              type="button"
+              onClick={() => openStaticPage('getting-started')}
+              className="prism-focus-ring flex items-center gap-2.5 rounded-lg py-1 text-left cursor-pointer"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-fg-primary text-xs font-bold text-canvas">
+                P
+              </span>
+              <span className="text-sm font-semibold tracking-tight text-fg-primary">
+                Prism UI
+              </span>
+              <span className="hidden sm:inline-flex rounded-full border border-edge-subtle bg-subtle px-2 py-0.5 text-[11px] font-medium text-fg-tertiary">
+                Docs
+              </span>
+            </button>
           </div>
 
-          {/* Search Filter */}
-          <div className="relative hidden md:block flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-tertiary" />
+          {/* Ô tìm kiếm Component gọn sạch */}
+          <div className="relative hidden md:block w-full max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-tertiary" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm nhanh trong 81 Components (vd: Button, Bento, Glass...)"
-              className="prism-focus-ring h-10 w-full rounded-[var(--ds-radius-md)] border border-edge-default bg-surface-1 pl-9 pr-3 text-sm text-fg-primary placeholder:text-fg-tertiary transition-colors hover:border-edge-strong"
+              placeholder="Tìm Component (vd: Button, Modal, Bảng, Ngày...)"
+              className="prism-focus-ring h-9 w-full rounded-lg border border-edge-subtle bg-subtle/60 pl-8.5 pr-3 text-xs text-fg-primary placeholder:text-fg-tertiary transition-colors focus:border-edge-strong focus:bg-surface-1"
             />
           </div>
 
-          {/* Viewport Simulator & Theme Toggle */}
+          {/* Chuyển khung nhìn & Chế độ Sáng/Tối */}
           <div className="flex items-center gap-2">
             <div
               role="group"
-              aria-label="Chế độ xem trước kích thước màn hình"
-              className="hidden sm:inline-flex items-center rounded-[var(--ds-radius-md)] border border-edge-subtle bg-subtle p-1"
+              aria-label="Mô phỏng kích thước màn hình"
+              className="hidden sm:inline-flex items-center rounded-lg border border-edge-subtle bg-subtle p-0.5"
             >
               {(
                 [
-                  { key: 'desktop', icon: Monitor, title: 'Khung Desktop (100%)' },
-                  { key: 'tablet', icon: Tablet, title: 'Khung Tablet (768px)' },
-                  { key: 'mobile', icon: Smartphone, title: 'Khung Mobile (390px)' },
+                  { key: 'desktop', icon: Monitor, title: 'Desktop' },
+                  { key: 'tablet', icon: Tablet, title: 'Tablet (768px)' },
+                  { key: 'mobile', icon: Smartphone, title: 'Mobile (390px)' },
                 ] as const
               ).map(({ key, icon: Icon, title }) => (
                 <button
@@ -275,7 +283,7 @@ export function ShowcaseShell() {
                   aria-pressed={viewport === key}
                   onClick={() => setViewport(key)}
                   className={cn(
-                    'prism-focus-ring inline-flex h-8 items-center gap-1.5 rounded-[var(--ds-radius-sm)] px-2.5 text-xs font-medium transition-all',
+                    'prism-focus-ring inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer',
                     viewport === key
                       ? 'bg-surface-1 text-fg-primary shadow-tactile'
                       : 'text-fg-tertiary hover:text-fg-primary',
@@ -290,18 +298,18 @@ export function ShowcaseShell() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'light' ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng'}
-              className="prism-focus-ring inline-flex h-10 items-center gap-2 rounded-[var(--ds-radius-md)] border border-edge-default bg-surface-1 px-3 text-xs font-semibold text-fg-primary shadow-tactile transition-colors hover:bg-surface-3"
+              aria-label={theme === 'light' ? 'Chuyển sang chế độ Tối' : 'Chuyển sang chế độ Sáng'}
+              className="prism-focus-ring inline-flex h-9 items-center gap-1.5 rounded-lg border border-edge-subtle bg-surface-1 px-2.5 text-xs font-medium text-fg-secondary transition-colors hover:bg-subtle hover:text-fg-primary cursor-pointer"
             >
               {theme === 'light' ? (
                 <>
-                  <Moon className="h-4 w-4 text-brand" />
-                  <span className="hidden sm:inline">Dark</span>
+                  <Moon className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Tối</span>
                 </>
               ) : (
                 <>
-                  <Sun className="h-4 w-4 text-warning" />
-                  <span className="hidden sm:inline">Light</span>
+                  <Sun className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Sáng</span>
                 </>
               )}
             </button>
@@ -309,255 +317,86 @@ export function ShowcaseShell() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Ngăn kéo Menu trên Mobile */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-edge-subtle bg-surface-1 p-4 shadow-modal overflow-y-auto">
-            <div className="mb-4 flex items-center justify-between pb-3 border-b border-edge-subtle">
-              <span className="text-sm font-bold">Danh mục Thư viện</span>
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-edge-subtle bg-canvas p-4 shadow-modal overflow-y-auto">
+            <div className="mb-3 flex items-center justify-between border-b border-edge-subtle pb-3">
+              <span className="text-sm font-semibold">Danh mục Prism UI</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Đóng menu"
-                className="prism-focus-ring inline-flex h-9 w-9 items-center justify-center rounded-[var(--ds-radius-md)] text-fg-secondary hover:bg-surface-3"
+                className="prism-focus-ring inline-flex h-8 w-8 items-center justify-center rounded-md text-fg-secondary hover:bg-subtle cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            <div className="relative mb-4">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-fg-tertiary" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm Component..."
+                className="prism-focus-ring h-9 w-full rounded-lg border border-edge-subtle bg-subtle pl-8 pr-2.5 text-sm text-fg-primary placeholder:text-fg-tertiary"
+              />
+            </div>
+
             {renderSidebarNav()}
           </aside>
         </div>
       )}
 
-      {/* Main Workspace Layout */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1">
-        {/* Desktop Persistent Sidebar */}
-        <aside className="hidden lg:block w-68 shrink-0 border-r border-edge-subtle bg-surface-1/60 p-5 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+      {/* Bố cục chính: Sidebar trái + Khung đọc tài liệu thoáng rộng */}
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1">
+        <aside className="hidden lg:block w-64 shrink-0 border-r border-edge-subtle bg-canvas px-4 py-6 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto">
           {renderSidebarNav()}
         </aside>
 
-        {/* Responsive Preview Canvas */}
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-          {/* Mobile Search Input */}
-          <div className="relative mb-5 md:hidden">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-tertiary" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm kiếm trong 81 Components..."
-              className="prism-focus-ring h-11 w-full rounded-[var(--ds-radius-md)] border border-edge-default bg-surface-1 pl-9 pr-3 text-base text-fg-primary placeholder:text-fg-tertiary"
-            />
-          </div>
-
-          {/* Viewport Frame Indicator when simulating Tablet or Mobile */}
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
           {viewport !== 'desktop' && (
-            <div className="mb-4 flex items-center justify-between rounded-[var(--ds-radius-md)] border border-brand-border bg-brand-soft px-4 py-2 text-xs text-brand">
+            <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between rounded-lg border border-edge-subtle bg-subtle px-3.5 py-2 text-xs text-fg-secondary">
               <span>
-                Đang mô phỏng khung nhìn <strong>{VIEWPORT_CONFIG[viewport].label}</strong> ({VIEWPORT_CONFIG[viewport].badge})
+                Khung mô phỏng <strong>{VIEWPORT_CONFIG[viewport].label}</strong> ({VIEWPORT_CONFIG[viewport].badge})
               </span>
               <button
                 type="button"
                 onClick={() => setViewport('desktop')}
-                className="font-semibold underline underline-offset-2"
+                className="font-medium text-fg-primary underline underline-offset-2 cursor-pointer"
               >
-                Trở về toàn khung
+                Trở về 100%
               </button>
             </div>
           )}
 
           <div
             className={cn(
-              'transition-all duration-300',
+              'min-w-0 max-w-full transition-all duration-200',
               VIEWPORT_CONFIG[viewport].maxWidthClass,
               viewport !== 'desktop' &&
-                'rounded-[var(--ds-radius-2xl)] border-2 border-dashed border-edge-default bg-canvas p-4 sm:p-6 shadow-floating',
+                'rounded-2xl border border-edge-default bg-canvas p-5 sm:p-7 shadow-floating',
             )}
           >
-            {activeSection === 'overview' && !searchQuery.trim() ? (
-              <Suspense
-                fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
-              >
-                <LibraryOverviewView onNavigateSection={selectSection} />
-              </Suspense>
-            ) : activeSection === 'design-system' && !searchQuery.trim() ? (
-              <Suspense
-                fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
-              >
+            <Suspense
+              fallback={<div className="mx-auto h-64 max-w-3xl rounded-xl prism-shimmer" />}
+            >
+              {activePage.kind === 'getting-started' ? (
+                <GettingStartedView onSelectComponent={openComponentPage} />
+              ) : activePage.kind === 'tokens' ? (
                 <DesignSystemView />
-              </Suspense>
-            ) : (
-              <div className="space-y-6">
-                <div className="border-b border-edge-subtle pb-4">
-                  <h2 className="text-xl sm:text-2xl font-bold text-fg-primary">
-                    {searchQuery.trim()
-                      ? `Kết quả lọc Component (${filteredComponents.length})`
-                      : currentGroupMeta?.viTitle}
-                  </h2>
-                  <p className="mt-1 text-sm text-fg-secondary">
-                    {searchQuery.trim()
-                      ? `Từ khóa "${searchQuery}" trên danh mục kế hoạch 81 UI Components.`
-                      : currentGroupMeta?.description}
-                  </p>
-                </div>
-
-                {!searchQuery.trim() && (
-                  <Suspense
-                    fallback={<div className="h-64 rounded-[var(--ds-radius-xl)] prism-shimmer" />}
-                  >
-                    {activeSection === 'A' && <ButtonShowcase />}
-                    {activeSection === 'B' && <CardShowcase />}
-                    {activeSection === 'C' && <NavigationShowcase />}
-                    {activeSection === 'D' && <FormShowcase />}
-                    {activeSection === 'E' && <DataDisplayShowcase />}
-                    {activeSection === 'F' && <FeedbackShowcase />}
-                    {activeSection === 'G' && <VisualShowcase />}
-                    {activeSection === 'H' && <DashboardShowcase />}
-                  </Suspense>
-                )}
-
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {filteredComponents.map((comp) => (
-                    <article
-                      key={comp.id}
-                      className="flex flex-col justify-between rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 shadow-tactile transition-all duration-150 hover:border-edge-strong hover:shadow-raised"
-                    >
-                      <div className="space-y-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="rounded-[var(--ds-radius-xs)] bg-subtle px-2 py-0.5 font-mono text-xs font-semibold text-fg-secondary">
-                              {comp.id}
-                            </span>
-                            <span
-                              className={cn(
-                                'rounded-full border px-2 py-0.5 text-[11px] font-semibold',
-                                PRIORITY_BADGE_STYLES[comp.priority],
-                              )}
-                            >
-                              {comp.priority}
-                            </span>
-                          </div>
-                          <span className="inline-flex items-center gap-1 text-xs font-medium text-fg-tertiary">
-                            {comp.status === 'ready' ? (
-                              <>
-                                <CheckCircle2 className="h-3.5 w-3.5 text-success" />
-                                <span className="text-success-fg">Đã sẵn sàng</span>
-                              </>
-                            ) : (
-                              <>
-                                <Clock className="h-3.5 w-3.5" />
-                                <span>Đợt {comp.batch}</span>
-                              </>
-                            )}
-                          </span>
-                        </div>
-
-                        <div>
-                          <h3 className="text-base font-bold text-fg-primary">{comp.name}</h3>
-                          <code className="text-xs font-mono text-brand">&lt;{comp.codeName} /&gt;</code>
-                        </div>
-
-                        <p className="text-sm text-fg-secondary leading-relaxed">{comp.summary}</p>
-                      </div>
-
-                      <div className="mt-4 space-y-3 border-t border-edge-subtle pt-3 text-xs text-fg-tertiary">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span>
-                            Phong cách:{' '}
-                            <strong className="font-medium text-fg-secondary">
-                              {comp.archetype}
-                            </strong>
-                          </span>
-
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              aria-expanded={Boolean(expandedCodeIds[comp.id])}
-                              onClick={() =>
-                                setExpandedCodeIds((prev) => ({
-                                  ...prev,
-                                  [comp.id]: !prev[comp.id],
-                                }))
-                              }
-                              className="prism-focus-ring inline-flex items-center gap-1 rounded-[6px] border border-edge-subtle bg-subtle px-2 py-1 font-semibold text-fg-secondary transition-colors hover:border-brand hover:text-brand cursor-pointer"
-                            >
-                              <Code2 className="h-3.5 w-3.5" />
-                              <span>
-                                {expandedCodeIds[comp.id] ? 'Ẩn ví dụ' : 'Ví dụ sử dụng'}
-                              </span>
-                            </button>
-
-                            {searchQuery.trim() ? (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setSearchQuery('');
-                                  selectSection(comp.group);
-                                }}
-                                className="inline-flex items-center gap-1 font-semibold text-brand hover:underline cursor-pointer"
-                              >
-                                <span>Mở Nhóm {comp.group}</span>
-                                <ArrowRight className="h-3.5 w-3.5" />
-                              </button>
-                            ) : (
-                              <span className="font-mono">Nhóm {comp.group}</span>
-                            )}
-                          </div>
-                        </div>
-
-                        {expandedCodeIds[comp.id] && (() => {
-                          const exampleCode = getComponentUsageExample(
-                            comp.id,
-                            comp.codeName,
-                            comp.group,
-                          );
-                          const isCopied = copiedCodeId === comp.id;
-                          return (
-                            <div className="rounded-[10px] border border-edge-default bg-slate-950 p-3 text-slate-100">
-                              <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-400">
-                                <span className="font-mono">Ví dụ JSX · {comp.codeName}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    navigator.clipboard?.writeText(exampleCode);
-                                    setCopiedCodeId(comp.id);
-                                    window.setTimeout(() => {
-                                      setCopiedCodeId((curr) =>
-                                        curr === comp.id ? null : curr,
-                                      );
-                                    }, 1500);
-                                  }}
-                                  className="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:underline cursor-pointer"
-                                >
-                                  {isCopied ? (
-                                    <>
-                                      <Check className="h-3 w-3 text-emerald-400" />
-                                      <span className="text-emerald-300">Đã sao chép</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Copy className="h-3 w-3" />
-                                      <span>Chép JSX</span>
-                                    </>
-                                  )}
-                                </button>
-                              </div>
-                              <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-200">
-                                <code>{exampleCode}</code>
-                              </pre>
-                            </div>
-                          );
-                        })()}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
+              ) : activeComponent ? (
+                <ComponentDocView
+                  component={activeComponent}
+                  onSelectComponent={openComponentPage}
+                />
+              ) : null}
+            </Suspense>
           </div>
         </main>
       </div>

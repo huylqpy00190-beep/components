@@ -85,14 +85,10 @@ export const FloatingActionButton = forwardRef<
     useEscapeKey(() => setDialOpen(false), dialOpen);
 
     const intentClasses: Record<ButtonIntent, string> = {
-      brand:
-        'bg-brand text-on-brand hover:bg-brand-hover shadow-[0_14px_28px_-6px_rgba(79,70,229,0.52),inset_0_1px_0_rgba(255,255,255,0.28)]',
-      danger:
-        'bg-danger text-white hover:opacity-95 shadow-[0_14px_28px_-6px_rgba(220,38,38,0.48),inset_0_1px_0_rgba(255,255,255,0.25)]',
-      success:
-        'bg-success text-white hover:opacity-95 shadow-[0_14px_28px_-6px_rgba(5,150,105,0.48),inset_0_1px_0_rgba(255,255,255,0.25)]',
-      neutral:
-        'bg-fg-primary text-canvas hover:opacity-92 shadow-overlay',
+      brand: 'bg-brand text-on-brand hover:bg-brand-hover shadow-overlay',
+      danger: 'bg-danger text-white hover:opacity-95 shadow-overlay',
+      success: 'bg-success text-white hover:opacity-95 shadow-overlay',
+      neutral: 'bg-fg-primary text-canvas hover:opacity-92 shadow-overlay',
     };
 
     const positionClasses =

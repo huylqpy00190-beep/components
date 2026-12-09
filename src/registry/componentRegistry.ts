@@ -29,63 +29,63 @@ export interface ComponentGroupMeta {
 export const COMPONENT_GROUPS: ComponentGroupMeta[] = [
   {
     key: 'A',
-    title: 'Button Components',
-    viTitle: 'Nhóm A · Hệ thống Nút bấm',
-    description: '8 biến thể nút từ nguyên tử Tactile cơ bản, Loading, Toggle đến Magnetic & FAB.',
+    title: 'Buttons',
+    viTitle: 'Nút bấm',
+    description: 'Các loại nút thao tác chính, nút phụ, nút có trạng thái đang tải và nút bật/tắt.',
   },
   {
     key: 'B',
-    title: 'Card Components',
-    viTitle: 'Nhóm B · Thẻ Đa Phong cách',
-    description: '10 cấu trúc Card đa bố cục: Commerce, Editorial, Glassmorphism, Bento & Interactive 3D.',
+    title: 'Cards',
+    viTitle: 'Thẻ nội dung',
+    description: 'Khung thẻ hiển thị sản phẩm, hồ sơ người dùng, bảng giá, thông báo và số liệu.',
   },
   {
     key: 'C',
-    title: 'Navigation Components',
-    viTitle: 'Nhóm C · Điều hướng Đa thiết bị',
-    description: '9 thành phần điều hướng thích ứng mượt giữa Desktop, Tablet Rail và Mobile Drawer/Dock.',
+    title: 'Navigation',
+    viTitle: 'Điều hướng',
+    description: 'Thanh menu đầu trang, menu dọc thu gọn, đường dẫn trang, chuyển tab và menu thả xuống.',
   },
   {
     key: 'D',
-    title: 'Form Components',
-    viTitle: 'Nhóm D · Biểu mẫu & Xác thực',
-    description: '11 điều khiển nhập liệu chuẩn trợ năng ARIA với kiểm lỗi thực tế UX-First.',
+    title: 'Forms',
+    viTitle: 'Biểu mẫu',
+    description: 'Ô nhập chữ, mật khẩu, tìm kiếm, chọn ngày, tải tệp, mã OTP và kiểm tra lỗi nhập liệu.',
   },
   {
     key: 'E',
-    title: 'Data Display Components',
-    viTitle: 'Nhóm E · Hiển thị Dữ liệu',
-    description: '10 thành phần trình bày bảng biểu, tiến độ, dòng thời gian, trạng thái và luồng hoạt động.',
+    title: 'Data Display',
+    viTitle: 'Hiển thị dữ liệu',
+    description: 'Bảng dữ liệu phân trang, thanh tiến độ, nhãn trạng thái, dòng thời gian và nhóm ảnh đại diện.',
   },
   {
     key: 'F',
-    title: 'Feedback Components',
-    viTitle: 'Nhóm F · Phản hồi & Lớp phủ',
-    description: '11 thành phần thông báo, hộp thoại, ngăn trượt, gợi ý và khung khôi phục trạng thái.',
+    title: 'Feedback',
+    viTitle: 'Thông báo & Hộp thoại',
+    description: 'Thông báo nổi góc màn hình, hộp thoại Modal, xác nhận xóa, ngăn kéo trượt và khung chờ tải.',
   },
   {
     key: 'G',
-    title: 'Visual & Animation Components',
-    viTitle: 'Nhóm G · Thị giác & Chuyển động',
-    description: '12 hiệu ứng GPU mượt mà (Spotlight, Aurora, Marquee, Kinetic Text) tôn trọng Reduced Motion.',
+    title: 'Visual & Animation',
+    viTitle: 'Hiệu ứng & Chuyển động',
+    description: 'Nền chuyển sắc nhẹ, kính mờ, băng chuyền chạy ngang và hiệu ứng xuất hiện mượt mà.',
   },
   {
     key: 'H',
-    title: 'Dashboard Components',
-    viTitle: 'Nhóm H · Tổ hợp Dashboard',
-    description: '10 Widget phân tích doanh thu, biểu đồ SVG tương tác, KPI mục tiêu, lịch và bộ lọc đa chiều.',
+    title: 'Dashboard',
+    viTitle: 'Bảng quản trị',
+    description: 'Các khối ghép sẵn cho trang quản trị: thẻ KPI, biểu đồ doanh thu, đơn hàng mới và bộ lọc.',
   },
 ];
 
 export const COMPONENT_REGISTRY: ComponentSpecItem[] = [
   // === GROUP A: BUTTONS (8) ===
-  { id: 'A1', group: 'A', name: 'Primary / Secondary / Outline / Ghost', codeName: 'BaseButton', priority: 'P0', batch: 2, archetype: 'Tactile Neo-Surface', summary: 'Nút hành động cốt lõi 4 biến thể, 4 kích thước với vòng focus chuẩn.', status: 'ready' },
+  { id: 'A1', group: 'A', name: 'Button cơ bản', codeName: 'BaseButton', priority: 'P0', batch: 2, archetype: 'Tactile Neo-Surface', summary: 'Bộ 4 nút hành động cốt lõi (Primary, Secondary, Outline, Ghost) với 3 kích thước chuẩn.', status: 'ready' },
   { id: 'A2', group: 'A', name: 'Gradient Button', codeName: 'GradientButton', priority: 'P1', batch: 2, archetype: 'Tactile Neo-Surface', summary: 'Nút CTA chuyển sắc đa điểm kèm viền phản quang mảnh.', status: 'ready' },
   { id: 'A3', group: 'A', name: 'Icon Button', codeName: 'IconButton', priority: 'P0', batch: 2, archetype: 'Clean Editorial SaaS', summary: 'Nút biểu tượng đồng tâm đảm bảo vùng chạm >= 40-44px và aria-label.', status: 'ready' },
   { id: 'A4', group: 'A', name: 'Animated Button', codeName: 'AnimatedButton', priority: 'P2', batch: 2, archetype: 'Tactile Neo-Surface', summary: 'Nút vi tương tác trượt mũi tên, đổi nhãn hoặc tia sáng viền.', status: 'ready' },
   { id: 'A5', group: 'A', name: 'Loading Button', codeName: 'LoadingButton', priority: 'P0', batch: 2, archetype: 'Clean Editorial SaaS', summary: 'Nút xử lý bất đồng bộ giữ nguyên kích thước chống giật bố cục.', status: 'ready' },
   { id: 'A6', group: 'A', name: 'Floating Action Button', codeName: 'FloatingActionButton', priority: 'P2', batch: 2, archetype: 'Tactile Neo-Surface', summary: 'Nút hành động nổi góc màn hình hỗ trợ Extended FAB & Speed Dial.', status: 'ready' },
-  { id: 'A7', group: 'A', name: 'Magnetic / Hover Effect Button', codeName: 'MagneticButton', priority: 'P3', batch: 2, archetype: 'Atmospheric Glass', summary: 'Nút tương tác lực hút con trỏ mượt mà trên Desktop, an toàn trên cảm ứng.', status: 'ready' },
+  { id: 'A7', group: 'A', name: 'Magnetic Button', codeName: 'MagneticButton', priority: 'P3', batch: 2, archetype: 'Atmospheric Glass', summary: 'Nút tương tác lực hút con trỏ mượt mà trên Desktop, an toàn trên cảm ứng.', status: 'ready' },
   { id: 'A8', group: 'A', name: 'Toggle Button', codeName: 'ToggleButton', priority: 'P1', batch: 2, archetype: 'Tactile Neo-Surface', summary: 'Nút bật/tắt trạng thái đơn hoặc nhóm Segmented chuẩn aria-pressed.', status: 'ready' },
 
   // === GROUP B: CARDS (10) ===
@@ -133,7 +133,7 @@ export const COMPONENT_REGISTRY: ComponentSpecItem[] = [
   { id: 'E6', group: 'E', name: 'Timeline', codeName: 'Timeline', priority: 'P2', batch: 5, archetype: 'Clean Editorial SaaS', summary: 'Trục lộ trình thời gian hỗ trợ bố cục một bên và so le trái-phải.', status: 'ready' },
   { id: 'E7', group: 'E', name: 'Activity Feed', codeName: 'ActivityFeed', priority: 'P2', batch: 5, archetype: 'Clean Editorial SaaS', summary: 'Luồng nhật ký cộng tác phân biệt sự kiện hệ thống và bình luận người dùng.', status: 'ready' },
   { id: 'E8', group: 'E', name: 'Avatar Group', codeName: 'AvatarGroup', priority: 'P0', batch: 2, archetype: 'Clean Editorial SaaS', summary: 'Ảnh đại diện đơn & nhóm xếp chồng kèm chấm online và nút đếm +N.', status: 'ready' },
-  { id: 'E9', group: 'E', name: 'Badge / Status Indicator', codeName: 'Badge', priority: 'P0', batch: 2, archetype: 'Clean Editorial SaaS', summary: 'Nhãn ngữ nghĩa Soft/Solid/Outline/Dot hỗ trợ gỡ bỏ trực tiếp.', status: 'ready' },
+  { id: 'E9', group: 'E', name: 'Badge (Nhãn trạng thái)', codeName: 'Badge', priority: 'P0', batch: 2, archetype: 'Clean Editorial SaaS', summary: 'Nhãn ngữ nghĩa Soft/Solid/Outline/Dot hỗ trợ gỡ bỏ trực tiếp.', status: 'ready' },
   { id: 'E10', group: 'E', name: 'Empty State', codeName: 'EmptyState', priority: 'P1', batch: 5, archetype: 'Clean Editorial SaaS', summary: 'Khung hướng dẫn thân thiện kèm nút hành động khi danh sách trống.', status: 'ready' },
 
   // === GROUP F: FEEDBACK (11) ===

@@ -173,7 +173,7 @@ export function CalendarWidget({
                       aria-hidden="true"
                       className={cn(
                         'mt-0.5 h-1 w-1 rounded-full',
-                        isSelected ? 'bg-white' : 'bg-brand',
+                        isSelected ? 'bg-on-brand' : 'bg-brand',
                       )}
                     />
                   )}

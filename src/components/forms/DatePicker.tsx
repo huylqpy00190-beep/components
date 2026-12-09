@@ -255,53 +255,49 @@ export function DatePicker({
           />
         )}
 
-        <div
-          id={triggerId}
-          role="button"
-          tabIndex={disabled ? -1 : 0}
-          aria-expanded={open}
-          aria-haspopup="dialog"
-          onClick={() => !disabled && setOpen((prev) => !prev)}
-          onKeyDown={(e) => {
-            if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-              e.preventDefault();
-              setOpen((prev) => !prev);
-            }
-          }}
-          className={cn(
-            'prism-focus-ring flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--ds-radius-md)] border px-3.5 transition-all duration-150 cursor-pointer select-none',
-            getControlStateClasses({ status: effectiveStatus, disabled }),
-          )}
-        >
-          <span className="flex min-w-0 items-center gap-2.5">
-            <Calendar className="h-4 w-4 shrink-0 text-brand" />
-            <span
-              className={cn(
-                'prism-nums truncate text-base sm:text-sm',
-                displayText ? 'font-medium text-fg-primary' : 'text-fg-tertiary',
-              )}
-            >
-              {displayText || effectivePlaceholder}
-            </span>
-          </span>
-
-          <span className="flex shrink-0 items-center gap-1.5">
-            {clearable && displayText && !disabled && !isLoading && (
-              <button
-                type="button"
-                aria-label="Xóa ngày đã chọn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (mode === 'single') commitSingle('');
-                  else commitRange({ start: '', end: '' });
-                }}
-                className="prism-focus-ring rounded-full p-0.5 text-fg-tertiary hover:bg-subtle hover:text-fg-primary cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
+        <div className="relative flex w-full items-center">
+          <button
+            id={triggerId}
+            type="button"
+            disabled={disabled}
+            aria-expanded={open}
+            aria-haspopup="dialog"
+            onClick={() => !disabled && setOpen((prev) => !prev)}
+            className={cn(
+              'prism-focus-ring flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--ds-radius-md)] border pl-3.5 text-left transition-all duration-150 cursor-pointer select-none',
+              clearable && displayText && !disabled && !isLoading ? 'pr-9' : 'pr-3.5',
+              getControlStateClasses({ status: effectiveStatus, disabled }),
             )}
-            {isLoading && <ButtonSpinner size="sm" className="text-brand" />}
-          </span>
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Calendar className="h-4 w-4 shrink-0 text-brand" />
+              <span
+                className={cn(
+                  'prism-nums truncate text-base sm:text-sm',
+                  displayText ? 'font-medium text-fg-primary' : 'text-fg-tertiary',
+                )}
+              >
+                {displayText || effectivePlaceholder}
+              </span>
+            </span>
+
+            {isLoading && <ButtonSpinner size="sm" className="shrink-0 text-brand" />}
+          </button>
+
+          {clearable && displayText && !disabled && !isLoading && (
+            <button
+              type="button"
+              aria-label="Xóa ngày đã chọn"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (mode === 'single') commitSingle('');
+                else commitRange({ start: '', end: '' });
+              }}
+              className="prism-focus-ring absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-fg-tertiary hover:bg-subtle hover:text-fg-primary cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
         {/* Calendar Popover */}

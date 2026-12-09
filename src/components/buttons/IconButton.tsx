@@ -68,10 +68,10 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       surface:
         'border border-edge-default bg-surface-1 text-fg-secondary shadow-tactile hover:border-edge-strong hover:bg-surface-3 hover:text-fg-primary hover:-translate-y-[1px]',
       solid: cn(
-        'text-white shadow-tactile hover:brightness-108',
-        intent === 'brand' && 'bg-brand',
-        intent === 'danger' && 'bg-danger',
-        intent === 'success' && 'bg-success',
+        'shadow-tactile hover:opacity-92',
+        intent === 'brand' && 'bg-brand text-on-brand',
+        intent === 'danger' && 'bg-danger text-white',
+        intent === 'success' && 'bg-success text-white',
         intent === 'neutral' && 'bg-fg-primary text-canvas',
       ),
       outline: cn(

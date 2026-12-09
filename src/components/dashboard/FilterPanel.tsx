@@ -66,8 +66,8 @@ export function FilterPanel({
   )?.label;
 
   const renderFilterControls = () => (
-    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-12 md:items-end">
-      <div className="md:col-span-4">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-12 2xl:items-end">
+      <div className="min-w-0 sm:col-span-2 lg:col-span-1 2xl:col-span-3">
         <InputField
           size="sm"
           label="Tìm kiếm"
@@ -75,12 +75,12 @@ export function FilterPanel({
           value={draft.search}
           onChange={(e) => setDraft((prev) => ({ ...prev, search: e.target.value }))}
           onClear={() => setDraft((prev) => ({ ...prev, search: '' }))}
-          placeholder="Mã đơn, tên khách hàng, sản phẩm..."
+          placeholder="Mã đơn, tên khách hàng..."
           leftIcon={<Search className="h-3.5 w-3.5" />}
         />
       </div>
 
-      <div className="md:col-span-3">
+      <div className="min-w-0 sm:col-span-1 lg:col-span-1 2xl:col-span-3">
         <SelectField
           label="Trạng thái"
           searchable={false}
@@ -93,7 +93,7 @@ export function FilterPanel({
         />
       </div>
 
-      <div className="md:col-span-3">
+      <div className="min-w-0 sm:col-span-1 lg:col-span-1 2xl:col-span-3">
         <DatePicker
           mode="range"
           label="Khoảng thời gian"
@@ -104,10 +104,10 @@ export function FilterPanel({
         />
       </div>
 
-      <div className="flex items-center gap-2 md:col-span-2">
+      <div className="flex flex-wrap items-center justify-end gap-2 sm:col-span-2 lg:col-span-3 2xl:col-span-3">
         <PrimaryButton
           size="sm"
-          fullWidth
+          className="flex-1 sm:flex-initial"
           leftIcon={<Filter className="h-3.5 w-3.5" />}
           onClick={handleApply}
         >
@@ -115,6 +115,7 @@ export function FilterPanel({
         </PrimaryButton>
         <SecondaryButton
           size="sm"
+          className="flex-1 sm:flex-initial"
           aria-label="Đặt lại bộ lọc"
           onClick={handleReset}
           leftIcon={<RotateCcw className="h-3.5 w-3.5" />}

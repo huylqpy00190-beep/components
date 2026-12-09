@@ -125,41 +125,42 @@ export function StatisticsCard({
             )}
           </div>
 
-          {/* Middle Row: Big Metric Value + Optional Sparkline */}
-          <div className="flex items-end justify-between gap-4">
-            <div className="min-w-0">
-              <div className="prism-nums text-2xl sm:text-[28px] font-bold tracking-tight text-fg-primary truncate">
-                {value}
-              </div>
+          {/* Middle Row: Full-width Big Metric Value */}
+          <div className="min-w-0">
+            <div className="prism-nums text-xl sm:text-2xl font-bold tracking-tight text-fg-primary break-words">
+              {value}
             </div>
-
-            {sparklineData && sparklineData.length > 1 && (
-              <MiniSparkline
-                data={sparklineData}
-                strokeColor={sparkStroke}
-                className="h-10 w-28 shrink-0"
-              />
-            )}
           </div>
 
-          {/* Bottom Row: Change Percent + Comparison Context */}
-          {(formattedChange || comparisonLabel) && (
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {formattedChange && (
-                <span
-                  className={cn(
-                    'prism-nums inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 font-semibold',
-                    trendBadgeClasses,
-                  )}
-                >
-                  {trend === 'up' && <ArrowUpRight className="h-3.5 w-3.5" />}
-                  {trend === 'down' && <ArrowDownRight className="h-3.5 w-3.5" />}
-                  {trend === 'neutral' && <Minus className="h-3 w-3" />}
-                  {formattedChange}
-                </span>
-              )}
-              {comparisonLabel && (
-                <span className="text-fg-tertiary truncate">{comparisonLabel}</span>
+          {/* Bottom Row: Change Percent + Comparison Context + Optional Sparkline */}
+          {(formattedChange || comparisonLabel || (sparklineData && sparklineData.length > 1)) && (
+            <div className="flex items-end justify-between gap-2.5">
+              <div className="min-w-0 space-y-1 text-xs">
+                {formattedChange && (
+                  <span
+                    className={cn(
+                      'prism-nums inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 font-semibold',
+                      trendBadgeClasses,
+                    )}
+                  >
+                    {trend === 'up' && <ArrowUpRight className="h-3.5 w-3.5" />}
+                    {trend === 'down' && <ArrowDownRight className="h-3.5 w-3.5" />}
+                    {trend === 'neutral' && <Minus className="h-3 w-3" />}
+                    {formattedChange}
+                  </span>
+                )}
+                {comparisonLabel && (
+                  <p className="text-fg-tertiary truncate">{comparisonLabel}</p>
+                )}
+              </div>
+
+              {sparklineData && sparklineData.length > 1 && (
+                <MiniSparkline
+                  data={sparklineData}
+                  strokeColor={sparkStroke}
+                  height={36}
+                  className="h-8.5 w-22 shrink-0"
+                />
               )}
             </div>
           )}

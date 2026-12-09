@@ -111,7 +111,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               )}
             >
               {isLoading ? (
-                <ButtonSpinner size="sm" className="h-3 w-3 text-brand peer-checked:text-white" />
+                <ButtonSpinner size="sm" className="h-3 w-3 text-brand peer-checked:text-on-brand" />
               ) : indeterminate ? (
                 <Minus className="h-3.5 w-3.5 stroke-[3] text-on-brand" />
               ) : (

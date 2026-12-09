@@ -189,7 +189,7 @@ export const LoadingButton = forwardRef<HTMLButtonElement, LoadingButtonProps>(
                 width: typeof progress === 'number' ? `${Math.min(100, Math.max(5, progress))}%` : '45%',
               }}
               className={cn(
-                'block h-full bg-white/90 transition-all duration-200',
+                'block h-full bg-current opacity-85 transition-all duration-200',
                 typeof progress !== 'number' && 'animate-pulse w-2/3',
               )}
             />

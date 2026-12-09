@@ -56,7 +56,7 @@ export function VisualShowcase() {
   const isLightHero = bgPreset === 'prism-light';
 
   return (
-    <div className="space-y-10">
+    <div className="min-w-0 max-w-full overflow-x-clip space-y-10">
       {/* 1. GRADIENT BACKGROUND + 4. GLASSMORPHISM + 8. TEXT REVEAL + 9. TYPEWRITER */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -82,9 +82,9 @@ export function Tabs({
   };
 
   return (
-    <div className={cn('w-full space-y-4', className)}>
+    <div className={cn('w-full min-w-0 max-w-full space-y-4', className)}>
       {/* Scrollable Tablist Wrapper for narrow Mobile screens */}
-      <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="w-full max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div
           role="tablist"
           aria-label={ariaLabel}

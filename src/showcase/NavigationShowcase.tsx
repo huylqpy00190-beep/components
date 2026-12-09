@@ -230,7 +230,7 @@ export function NavigationShowcase() {
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="min-w-0 max-w-full space-y-10">
       {/* Live Route Synchronization Status Bar */}
       <div className="flex flex-col gap-2 rounded-[var(--ds-radius-xl)] border border-brand-border bg-brand-soft/65 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-xs sm:text-sm text-fg-primary">
@@ -396,9 +396,13 @@ export function NavigationShowcase() {
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           {/* Interactive Collapsible Sidebar Workspace */}
-          <div className="flex min-h-[380px] overflow-visible rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-subtle/40 shadow-tactile xl:col-span-8">
+          <div className="flex min-h-[380px] min-w-0 flex-col overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-subtle/40 shadow-tactile sm:flex-row sm:overflow-visible xl:col-span-8">
             <CollapsibleSidebar
-              className="rounded-l-[var(--ds-radius-xl)]"
+              className={
+                railCollapsed
+                  ? 'max-sm:border-r-0 max-sm:border-b max-sm:border-edge-subtle sm:rounded-l-[var(--ds-radius-xl)]'
+                  : 'max-sm:w-full max-sm:border-r-0 max-sm:border-b max-sm:border-edge-subtle sm:rounded-l-[var(--ds-radius-xl)]'
+              }
               sections={SIDEBAR_SECTIONS}
               activeKey={activeRoute}
               collapsed={railCollapsed}
@@ -478,7 +482,7 @@ export function NavigationShowcase() {
       </section>
 
       {/* 6. TABS (3 VISUAL STYLES) */}
-      <section className="rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 sm:p-6 shadow-tactile space-y-5">
+      <section className="min-w-0 overflow-hidden rounded-[var(--ds-radius-xl)] border border-edge-subtle bg-surface-1 p-5 sm:p-6 shadow-tactile space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-fg-primary">

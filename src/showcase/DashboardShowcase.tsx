@@ -245,8 +245,8 @@ export function DashboardShowcase() {
           <strong>Dữ liệu mẫu Showcase (SHOWCASE_DEMO_*):</strong> Dự án hiện chưa kết nối API Backend; toàn bộ số liệu chỉ phục vụ minh họa UI trên RAM, không sửa Database và không giả lập giao dịch thật.
         </Alert>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="text-xs font-semibold text-fg-tertiary">Trạng thái Widget:</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-fg-tertiary shrink-0">Trạng thái Widget:</span>
           <ToggleButtonGroup
             size="sm"
             ariaLabel="Giả lập trạng thái dữ liệu Dashboard"

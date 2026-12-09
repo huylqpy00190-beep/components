@@ -115,15 +115,15 @@ export function StatisticsGrid({
     return (
       <section
         className={cn(
-          'grid grid-cols-1 divide-y divide-edge-subtle rounded-[var(--ds-radius-2xl)] border border-edge-subtle bg-surface-1 shadow-tactile sm:divide-y-0 sm:divide-x',
+          'grid grid-cols-1 gap-px overflow-hidden rounded-[var(--ds-radius-2xl)] border border-edge-subtle bg-edge-subtle shadow-tactile',
           colGridClasses,
           className,
         )}
       >
         {items.map((item) => (
-          <div key={item.id} className="flex flex-col justify-between gap-2 p-6">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-fg-tertiary truncate">
+          <div key={item.id} className="flex flex-col justify-between gap-2 bg-surface-1 p-5 sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-fg-tertiary leading-snug">
                 {item.label}
               </span>
               {item.badgeText && (

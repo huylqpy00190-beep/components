@@ -131,7 +131,8 @@ export function ToggleSwitch({
         >
           <span
             className={cn(
-              'pointer-events-none flex items-center justify-center rounded-full bg-white text-fg-primary shadow-raised transition-transform duration-200 ease-[var(--ds-ease-spring)]',
+              'pointer-events-none flex items-center justify-center rounded-full shadow-raised transition-transform duration-200 ease-[var(--ds-ease-spring)]',
+              isChecked && !errorMessage ? 'bg-on-brand text-brand' : 'bg-white text-fg-primary',
               THUMB_SIZES[size].box,
               isChecked ? THUMB_SIZES[size].translateOn : 'translate-x-0',
             )}

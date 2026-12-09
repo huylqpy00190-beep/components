@@ -55,7 +55,7 @@ const SHOWCASE_DEMO_SERVICES: DemoServiceNodeRow[] = [
   { id: 'srv-03', serviceName: 'Media Transcode Cluster', owner: 'Bảo Quốc', region: 'VN-HAN', latencyMs: 74, uptimePct: 98.4, status: 'warning' },
   { id: 'srv-04', serviceName: 'Search Vector Indexer', owner: 'Thu Hà', region: 'JP-TYO', latencyMs: 39, uptimePct: 99.92, status: 'pending' },
   { id: 'srv-05', serviceName: 'Webhook Dispatch Queue', owner: 'Đức Thịnh', region: 'VN-SGN', latencyMs: 15, uptimePct: 99.98, status: 'active' },
-  { id: 'srv-06', serviceName: 'Legacy Legacy Connector', owner: 'Phương Thảo', region: 'SG-SIN', latencyMs: 0, uptimePct: 0, status: 'inactive' },
+  { id: 'srv-06', serviceName: 'Legacy ERP Connector', owner: 'Phương Thảo', region: 'SG-SIN', latencyMs: 0, uptimePct: 0, status: 'inactive' },
   { id: 'srv-07', serviceName: 'SMS Failover Relay', owner: 'Khánh Duy', region: 'US-SFO', latencyMs: 410, uptimePct: 91.2, status: 'error' },
   { id: 'srv-08', serviceName: 'Edge Cache Synchronizer', owner: 'Hoàng Nam', region: 'VN-HAN', latencyMs: 13, uptimePct: 99.99, status: 'active' },
 ];
@@ -250,7 +250,7 @@ export function DataDisplayShowcase() {
             <strong>Ranh giới Dữ liệu Minh họa (SHOWCASE_DEMO_*):</strong> Chỉ lưu tạm trên RAM để thử nghiệm UI, không ghi vào Database. Khi tích hợp thực tế, truyền dữ liệu thật từ API qua Props.
           </span>
         </span>
-        <Badge size="sm" intent="info" variant="outline">
+        <Badge size="sm" intent="info" variant="outline" className="self-start sm:self-auto shrink-0">
           Pure Props · Zero DB Write
         </Badge>
       </div>

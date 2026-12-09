@@ -126,7 +126,7 @@ export function MiniSparkline({
   if (!data || data.length < 2) return null;
 
   const width = 128;
-  const pad = 4;
+  const pad = 6;
   const min = Math.min(...data);
   const max = Math.max(...data);
   const range = max - min || 1;
@@ -149,7 +149,7 @@ export function MiniSparkline({
       viewBox={`0 0 ${width} ${height}`}
       fill="none"
       aria-hidden="true"
-      className={cn('overflow-visible', className)}
+      className={cn('overflow-hidden', className)}
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">

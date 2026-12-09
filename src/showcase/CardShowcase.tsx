@@ -78,6 +78,27 @@ const KEYBOARD_ART = svgDataUri(`
   <rect x="120" y="258" width="65" height="32" rx="8" fill="#06B6D4"/>
 </svg>`);
 
+const CHARGER_ART = svgDataUri(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="cstand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#cbg)"/>
+  <ellipse cx="300" cy="360" rx="145" ry="26" fill="#CBD5E1"/>
+  <rect x="190" y="334" width="220" height="24" rx="12" fill="url(#cstand)"/>
+  <rect x="288" y="175" width="24" height="165" rx="10" fill="#475569"/>
+  <circle cx="300" cy="175" r="76" fill="url(#cstand)" stroke="#6366F1" stroke-width="6"/>
+  <circle cx="300" cy="175" r="34" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="10 6"/>
+  <circle cx="408" cy="245" r="34" fill="url(#cstand)" stroke="#94A3B8" stroke-width="4"/>
+</svg>`);
+
 const EDITORIAL_SCENERY_1 = svgDataUri(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
   <defs>
@@ -197,7 +218,7 @@ export function CardShowcase() {
               1. Product Card (Bold Commerce · Dọc & Ngang)
             </h3>
             <p className="text-xs sm:text-sm text-fg-secondary">
-              Tự động tính `%` giảm giá, chọn swatch màu, nút Yêu thích và xử lý trạng thái còn hàng / hết hàng.
+              Tự động tính % giảm giá, chọn swatch màu, nút Yêu thích và xử lý trạng thái còn hàng / hết hàng.
             </p>
           </div>
           <code className="text-xs font-mono text-brand">B1 · ProductCard</code>
@@ -255,12 +276,11 @@ export function CardShowcase() {
           <ProductCard
             title="Đế Sạc Từ Tính Đa Thiết Bị 3-trong-1 Chuẩn Qi2 15W"
             category="Phụ kiện Bàn làm việc"
-            imageUrl={KEYBOARD_ART}
+            imageUrl={CHARGER_ART}
             price={1890000}
             inStock={false}
             rating={4.7}
             reviewCount={56}
-            className="md:col-span-2 xl:col-span-1"
           />
         </div>
       </section>

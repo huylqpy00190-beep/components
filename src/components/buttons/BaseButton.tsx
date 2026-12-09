@@ -21,13 +21,13 @@ export interface BaseButtonProps
 
 const PRIMARY_INTENT_STYLES: Record<ButtonIntent, string> = {
   brand:
-    'bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-active shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-2px_0_rgba(0,0,0,0.2),0_3px_10px_-2px_rgba(79,70,229,0.38)]',
+    'bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-active shadow-tactile',
   danger:
-    'bg-danger text-white hover:opacity-95 active:opacity-90 shadow-[inset_0_1px_0_rgba(255,255,255,0.26),inset_0_-2px_0_rgba(0,0,0,0.22),0_3px_10px_-2px_rgba(220,38,38,0.35)]',
+    'bg-danger text-white hover:opacity-95 active:opacity-90 shadow-tactile',
   success:
-    'bg-success text-white hover:opacity-95 active:opacity-90 shadow-[inset_0_1px_0_rgba(255,255,255,0.26),inset_0_-2px_0_rgba(0,0,0,0.22),0_3px_10px_-2px_rgba(5,150,105,0.35)]',
+    'bg-success text-white hover:opacity-95 active:opacity-90 shadow-tactile',
   neutral:
-    'bg-fg-primary text-canvas hover:opacity-92 active:opacity-85 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),inset_0_-2px_0_rgba(0,0,0,0.25)]',
+    'bg-fg-primary text-canvas hover:opacity-92 active:opacity-85 shadow-tactile',
 };
 
 const OUTLINE_INTENT_STYLES: Record<ButtonIntent, string> = {
@@ -146,7 +146,9 @@ export const BaseButton = forwardRef<HTMLButtonElement, BaseButtonProps>(
               className={cn(
                 'ml-1 hidden sm:inline-flex items-center rounded-[4px] px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none',
                 variant === 'primary'
-                  ? 'bg-white/20 text-white'
+                  ? intent === 'brand' || intent === 'neutral'
+                    ? 'bg-on-brand/15 text-on-brand'
+                    : 'bg-white/20 text-white'
                   : 'border border-edge-default bg-surface-1 text-fg-tertiary',
               )}
             >
